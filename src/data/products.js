@@ -19,8 +19,23 @@ import pantalonAtras from '../assets/productos/pantalon-sastrero-marron-atras.we
 import cinturonFrente from '../assets/productos/cinturon-negro-frente.webp';
 import cinturonAtras from '../assets/productos/cinturon-negro-curva.webp';
 
-import wideLegFrente from '../assets/productos/pantalon-wide-leg-negro-frente.webp';
-import wideLegAtras from '../assets/productos/pantalon-wide-leg-negro-atras.webp';
+import wideLegNegroFrente from '../assets/productos/pantalon-wide-leg-negro-frente.webp';
+import wideLegNegroAtras from '../assets/productos/pantalon-wide-leg-negro-atras.webp';
+
+import wideLegBeigeFrente from '../assets/productos/pantalon-wide-leg-beige-frente.webp';
+import wideLegBeigeAtras from '../assets/productos/pantalon-wide-leg-beige-atras.webp';
+
+import wideLegMarronFrente from '../assets/productos/pantalon-wide-leg-marron-frente.webp';
+import wideLegMarronAtras from '../assets/productos/pantalon-wide-leg-marron-atras.webp';
+
+import camisaBlancaFrente from '../assets/productos/camisa-blanca-frente.webp';
+import camisaBlancaAtras from '../assets/productos/camisa-blanca-atras.webp';
+
+import camisaBeigeFrente from '../assets/productos/camisa-beige-frente.webp';
+import camisaBeigeAtras from '../assets/productos/camisa-beige-atras.webp';
+
+import camisaCelesteFrente from '../assets/productos/camisa-celeste-frente.webp';
+import camisaCelesteAtras from '../assets/productos/camisa-celeste-atras.webp';
 
 const products = [
     {
@@ -104,6 +119,39 @@ const products = [
         backImage: buzoAtras,
     },
     {
+        id: 'camisa-relaxed-fit',
+        name: 'Camisa relaxed fit',
+        category: 'Hombre',
+        type: 'Camisas',
+        sales: 22,
+        price: 'Gs. 199.000',
+        description:
+            'Una camisa de manga larga y corte relajado, con cuello clásico, bolsillo frontal y una textura natural. Su silueta versátil combina comodidad y elegancia, ideal para crear conjuntos casuales y contemporáneos.',
+        colors: [
+            {
+                name: 'Blanco',
+                hex: '#F2F0EA',
+                frontImage: camisaBlancaFrente,
+                backImage: camisaBlancaAtras,
+            },
+            {
+                name: 'Beige',
+                hex: '#D9C8AE',
+                frontImage: camisaBeigeFrente,
+                backImage: camisaBeigeAtras,
+            },
+            {
+                name: 'Celeste',
+                hex: '#A9B9C1',
+                frontImage: camisaCelesteFrente,
+                backImage: camisaCelesteAtras,
+            },
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        frontImage: camisaBlancaFrente,
+        backImage: camisaBlancaAtras,
+    },
+    {
         id: 'pantalon-wide-leg',
         name: 'Pantalón wide leg',
         category: 'Mujer',
@@ -113,16 +161,28 @@ const products = [
         description:
             'Un pantalón de tiro alto y corte wide leg, con pinzas frontales y una silueta amplia y elegante. Su diseño versátil permite crear conjuntos sofisticados, contemporáneos y cómodos para distintas ocasiones.',
         colors: [
-            { 
+            {
                 name: 'Negro',
                 hex: '#242321',
-                frontImage: wideLegFrente,
-                backImage: wideLegAtras
+                frontImage: wideLegNegroFrente,
+                backImage: wideLegNegroAtras,
+            },
+            {
+                name: 'Beige',
+                hex: '#C8B69C',
+                frontImage: wideLegBeigeFrente,
+                backImage: wideLegBeigeAtras,
+            },
+            {
+                name: 'Marrón',
+                hex: '#806044',
+                frontImage: wideLegMarronFrente,
+                backImage: wideLegMarronAtras,
             },
         ],
         sizes: ['36', '38', '40', '42', '44'],
-        frontImage: wideLegFrente,
-        backImage: wideLegAtras,
+        frontImage: wideLegNegroFrente,
+        backImage: wideLegNegroAtras,
     },
     {
         id: 'cardigan-tejido',

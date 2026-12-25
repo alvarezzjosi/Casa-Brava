@@ -17,6 +17,11 @@ import jeansImagen from '../../assets/pdf/productos/jeans-frente.jpg';
 import pantalonImagen from '../../assets/pdf/productos/pantalon-sastrero-marron-frente.jpg';
 import cinturonImagen from '../../assets/pdf/productos/cinturon-negro-frente.jpg';
 
+import wideLegNegroImagen from '../../assets/pdf/productos/pantalon-wide-leg-negro-frente.jpg';
+import wideLegBeigeImagen from '../../assets/pdf/productos/pantalon-wide-leg-beige-frente.jpg';
+import wideLegMarronImagen from '../../assets/pdf/productos/pantalon-wide-leg-marron-frente.jpg';
+
+
 const productImages = {
     'remera-oversized': remeraImagen,
     'jean-recto': jeansImagen,
@@ -25,6 +30,12 @@ const productImages = {
     'buzo-oversized': buzoImagen,
     'cardigan-tejido': cardiganImagen,
     cartera: carteraImagen,
+
+    'pantalon-wide-leg': {
+        Negro: wideLegNegroImagen,
+        Beige: wideLegBeigeImagen,
+        Marrón: wideLegMarronImagen,
+    },
 };
 
 function formatPrice(price) {
@@ -222,7 +233,12 @@ function OrderPDF({
 
                     const lineTotal = unitPrice * item.quantity;
 
-                    const image = productImages[item.id];
+                    const productImage = productImages[item.id];
+
+                    const image =
+                        typeof productImage === 'string'
+                            ? productImage
+                            : productImage?.[item.selectedColor?.name];
 
                     return (
                         <View
