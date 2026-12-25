@@ -1,0 +1,51 @@
+
+:root {
+  /* Colores de Casa Brava */
+  --color-stone: #F5F3EE;
+  --color-olive: #777B63;
+  --color-black: #242321;
+  --color-sand: #D9D2C5;
+
+  /* Tipografías */
+  --font-heading: 'Lora', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-stone);
+  color: var(--color-black);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}

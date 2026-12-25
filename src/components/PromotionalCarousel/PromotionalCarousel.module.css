@@ -1,0 +1,356 @@
+.carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* CONTENEDOR */
+
+.viewport {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+/* IMÁGENES */
+
+.slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* PISTA DESLIZABLE */
+
+.track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* CADA BANNER */
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* TEXTO DEL BANNER */
+
+.content {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 38%;
+    transform: translateY(-50%);
+}
+
+.contentLeft {
+    left: 9%;
+}
+
+.contentRight {
+    right: 9%;
+}
+
+/* TERCER BANNER - ESCRITORIO */
+
+.contentThird {
+    top: 12%;
+    left: 50%;
+    width: 80%;
+    align-items: center;
+    text-align: center;
+    transform: translate(-50%, 0);
+}
+
+/* TÍTULO */
+
+.content h2 {
+    margin: 0;
+    color: var(--color-black);
+    font-family: var(--font-body);
+    font-size: clamp(25px, 3.2vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+.warmTheme h2 {
+    color: #242321;
+}
+
+/* DESCRIPCIÓN */
+
+.content p {
+    margin: 14px 0 22px;
+    color: var(--color-black);
+    font-family: var(--font-body);
+    font-size: clamp(12px, 1.1vw, 16px);
+    line-height: 1.6;
+}
+
+/* ENLACE */
+
+.content button {
+    padding: 0 0 5px;
+    border: none;
+    border-bottom: 1px solid var(--color-black);
+    background: transparent;
+
+    color: var(--color-black);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.content button:hover {
+    opacity: 0.6;
+}
+
+/* FLECHAS */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(36, 35, 33, 0.2);
+    border-radius: 50%;
+    background: rgba(245, 243, 238, 0.85);
+
+    color: var(--color-black);
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.arrow:hover {
+    background: #fff;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.previous {
+    left: 24px;
+}
+
+.next {
+    right: 24px;
+}
+
+/* INDICADORES */
+
+.indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    z-index: 2;
+
+    display: flex;
+    gap: 9px;
+
+    transform: translateX(-50%);
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+
+    cursor: pointer;
+    transition:
+        width 0.25s ease,
+        background 0.25s ease;
+}
+
+.activeIndicator {
+    width: 24px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* TABLETS */
+
+/* PRIMER BANNER: TEXTO A LA IZQUIERDA */
+
+.contentTabletLeft {
+    left: 7%;
+    right: auto;
+    width: 38%;
+}
+
+/* SEGUNDO BANNER: TEXTO A LA DERECHA */
+
+.contentTabletRight {
+    left: auto;
+    right: 2%;
+    width: 38%;
+}
+
+/* TERCER BANNER: TEXTO EN LA MITAD INFERIOR */
+
+.contentTabletBottom {
+    top: auto;
+    bottom: 12%;
+    left: 50%;
+    right: auto;
+    width: 90%;
+
+    align-items: center;
+    text-align: center;
+
+    transform: translateX(-50%);
+}
+
+
+.contentTabletTop h2 {
+    font-size: clamp(24px, 3.5vw, 36px);
+}
+
+.contentTabletTop p {
+    margin: 8px 0 12px;
+}
+
+/* CONTROLES */
+
+.arrow {
+    width: 35px;
+    height: 35px;
+}
+
+.previous {
+    left: 12px;
+}
+
+.next {
+    right: 12px;
+}
+
+.indicators {
+    bottom: 12px;
+}
+
+
+/* MÓVILES */
+
+@media (max-width: 480px) {
+
+    .viewport {
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .content,
+    .contentThird,
+    .contentTabletRight,
+    .contentTabletLeft,
+    .contentTabletTop {
+        top: 12%;
+        left: 5%;
+        right: auto;
+        width: 90%;
+
+        align-items: center;
+        text-align: center;
+
+        transform: none;
+    }
+
+    .content h2 {
+        font-size: clamp(21px, 6vw, 29px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+    }
+
+    .content p {
+        margin: 8px 0 12px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .content button {
+        font-size: 11px;
+    }
+
+    /* CONTROLES */
+
+    .arrow {
+        width: 29px;
+        height: 29px;
+    }
+
+    .arrow svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .previous {
+        left: 7px;
+    }
+
+    .next {
+        right: 7px;
+    }
+
+    .indicators {
+        bottom: 12px;
+        gap: 6px;
+    }
+
+    .indicator {
+        width: 6px;
+        height: 6px;
+    }
+
+    .activeIndicator {
+        width: 18px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .track,
+    .arrow,
+    .indicator,
+    .content button {
+        transition: none;
+    }
+}

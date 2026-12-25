@@ -1,0 +1,46 @@
+
+.toast {
+    position: fixed;
+    top: 100px;
+    right: 28px;
+    z-index: 300;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 15px 20px;
+    background-color: #242321;
+    color: #F5F3EE;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.toast svg {
+    flex-shrink: 0;
+}
+
+.toastVisible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .toast {
+        top: 85px;
+        right: 16px;
+        left: 16px;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,683 @@
+
+.page {
+    width: 100%;
+    overflow: hidden;
+    background: var(--color-stone);
+    color: var(--color-black);
+}
+
+/* ESTILOS GENERALES */
+
+.eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: min(680px, 75vh);
+    min-height: 500px;
+    overflow: hidden;
+    background: #8d7967;
+    color: #fff;
+}
+
+.heroImage,
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.heroImage {
+    object-fit: cover;
+    object-position: center;
+}
+
+.heroOverlay {
+    background: linear-gradient(
+        90deg,
+        rgba(24, 23, 21, 0.72) 0%,
+        rgba(24, 23, 21, 0.42) 48%,
+        rgba(24, 23, 21, 0.05) 100%
+    );
+}
+
+.heroContent {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    width: min(570px, 52%);
+    transform: translateY(-50%);
+}
+
+.heroContent h1 {
+    margin: 25px 0 20px;
+    font-family: var(--font-heading);
+    font-size: clamp(44px, 6vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.heroContent h1 em,
+.storyHeading h2 em,
+.editorialText h2 em,
+.sectionHeading h2 em,
+.philosophyContent h2 em,
+.closing h2 em {
+    font-weight: 400;
+    font-style: italic;
+}
+
+.heroContent > p {
+    max-width: 390px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.heroLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 35px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    transition: gap 0.25s ease;
+}
+
+.heroLink:hover {
+    gap: 20px;
+}
+
+.heroNumber {
+    position: absolute;
+    right: 6%;
+    bottom: 35px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* HISTORIA */
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    padding: 125px 12%;
+    scroll-margin-top: 90px;
+}
+
+.storyHeading h2 {
+    margin: 24px 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 4.5vw, 58px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.storyContent {
+    padding-top: 28px;
+}
+
+.storyContent p {
+    margin: 0 0 20px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 2;
+    color: #68665f;
+}
+
+.storyContent .storyLead {
+    margin-bottom: 25px;
+    color: var(--color-black);
+    font-family: var(--font-heading);
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-black);
+    color: var(--color-black);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: gap 0.25s ease;
+}
+
+.textLink:hover {
+    gap: 19px;
+}
+
+
+/* EDITORIAL */
+
+.editorial {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 570px;
+    background: #eae7e0;
+}
+
+.editorialImage {
+    min-height: 570px;
+    overflow: hidden;
+}
+
+.editorialImage img {
+    width: 100%;
+    height: 100%;
+    min-height: 570px;
+    display: block;
+    object-fit: cover;
+}
+
+.editorialText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 75px 13%;
+}
+
+.editorialText h2 {
+    margin: 25px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 53px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+}
+
+.editorialText p {
+    margin: 0 0 16px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 2;
+    color: #68665f;
+}
+
+.editorialSignature {
+    margin-top: 25px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+
+/* ESENCIA */
+
+.essence {
+    padding: 120px 7% 130px;
+}
+
+.sectionHeading {
+    max-width: 650px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.sectionHeading h2 {
+    margin: 22px 0 16px;
+    font-family: var(--font-heading);
+    font-size: clamp(37px, 4.5vw, 56px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.sectionHeading > p {
+    max-width: 480px;
+    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.9;
+    color: #68665f;
+}
+
+.categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.categoryCard {
+    min-width: 0;
+}
+
+.categoryImage {
+    width: 100%;
+    aspect-ratio: 0.83;
+    overflow: hidden;
+    background: var(--color-sand);
+}
+
+.categoryImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.categoryCard:hover .categoryImage img {
+    transform: scale(1.035);
+}
+
+.categoryInfo {
+    padding: 25px 4px 0;
+}
+
+.categoryInfo > span {
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: #858174;
+}
+
+.categoryInfo h3 {
+    margin: 13px 0 10px;
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.categoryInfo p {
+    max-width: 340px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.9;
+    color: #68665f;
+}
+
+
+/* FILOSOFÍA */
+
+.philosophy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #eae7e0;
+}
+
+.philosophyImage {
+    min-height: 680px;
+    overflow: hidden;
+}
+
+.philosophyImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 680px;
+    object-fit: cover;
+}
+
+.philosophyContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 12%;
+}
+
+.philosophyContent h2 {
+    margin: 23px 0;
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 4.2vw, 55px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+}
+
+.philosophyContent > p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 2;
+    color: #68665f;
+}
+
+.values {
+    display: flex;
+    flex-direction: column;
+    margin-top: 35px;
+}
+
+.value {
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    gap: 15px;
+    padding: 21px 0;
+    border-top: 1px solid #d4d0c7;
+}
+
+.value > span {
+    padding-top: 3px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    color: #858174;
+}
+
+.value h3 {
+    margin: 0 0 7px;
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.value p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #68665f;
+}
+
+
+/* CIERRE */
+
+.closing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 125px 20px 135px;
+    text-align: center;
+}
+
+.closing h2 {
+    margin: 25px 0 18px;
+    font-family: var(--font-heading);
+    font-size: clamp(43px, 5.5vw, 70px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.closing > p {
+    max-width: 410px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.9;
+    color: #68665f;
+}
+
+.closingButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 49px;
+    margin-top: 32px;
+    padding: 0 27px;
+    background: var(--color-black);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-decoration: none;
+    transition: background 0.25s ease, gap 0.25s ease;
+}
+
+.closingButton:hover {
+    background: #4d5140;
+    gap: 21px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .hero {
+        height: 580px;
+        min-height: 480px;
+    }
+
+    .story {
+        padding: 95px 8%;
+        gap: 7%;
+    }
+
+    .editorialText {
+        padding: 60px 10%;
+    }
+
+    .essence {
+        padding: 100px 5%;
+    }
+
+    .categoryGrid {
+        gap: 18px;
+    }
+
+    .philosophyContent {
+        padding: 70px 9%;
+    }
+
+    .philosophyImage,
+    .philosophyImage img {
+        min-height: 620px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .hero {
+        height: 620px;
+        min-height: 0;
+    }
+
+    .heroImage {
+        object-position: 58% center;
+    }
+
+    .heroOverlay {
+        background: linear-gradient(
+            0deg,
+            rgba(24, 23, 21, 0.75) 0%,
+            rgba(24, 23, 21, 0.25) 70%,
+            rgba(24, 23, 21, 0.12) 100%
+        );
+    }
+
+    .heroContent {
+        top: auto;
+        bottom: 70px;
+        left: 7%;
+        width: 86%;
+        transform: none;
+    }
+
+    .heroContent h1 {
+        margin: 20px 0 17px;
+        font-size: clamp(43px, 11vw, 62px);
+    }
+
+    .heroContent > p {
+        max-width: 350px;
+        font-size: 12px;
+    }
+
+    .heroNumber {
+        right: 7%;
+        bottom: 25px;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 85px 7%;
+    }
+
+    .storyHeading h2 {
+        font-size: 43px;
+    }
+
+    .storyContent {
+        padding-top: 0;
+    }
+
+    .storyContent .storyLead {
+        font-size: 21px;
+    }
+
+    .storyContent p {
+        font-size: 12px;
+    }
+
+    .editorial {
+        grid-template-columns: 1fr;
+    }
+
+    .editorialImage,
+    .editorialImage img {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .editorialText {
+        padding: 65px 8%;
+    }
+
+    .editorialText h2 {
+        font-size: 43px;
+    }
+
+    .editorialText p {
+        font-size: 12px;
+    }
+
+    .essence {
+        padding: 85px 7%;
+    }
+
+    .sectionHeading {
+        margin-bottom: 40px;
+    }
+
+    .sectionHeading h2 {
+        font-size: 41px;
+    }
+
+    .sectionHeading > p {
+        font-size: 12px;
+    }
+
+    .categoryGrid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+    }
+
+    .categoryImage {
+        aspect-ratio: 1 / 1.08;
+    }
+
+    .categoryInfo {
+        padding-top: 18px;
+    }
+
+    .categoryInfo h3 {
+        font-size: 24px;
+    }
+
+    .categoryInfo p {
+        font-size: 12px;
+    }
+
+    .philosophy {
+        grid-template-columns: 1fr;
+    }
+
+    .philosophyImage,
+    .philosophyImage img {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .philosophyContent {
+        padding: 70px 8%;
+    }
+
+    .philosophyContent h2 {
+        font-size: 43px;
+    }
+
+    .philosophyContent > p {
+        font-size: 12px;
+    }
+
+    .closing {
+        padding: 90px 7% 100px;
+    }
+
+    .closing h2 {
+        font-size: 49px;
+    }
+
+    .closing > p {
+        font-size: 12px;
+    }
+}
+
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 380px) {
+    .hero {
+        height: 570px;
+    }
+
+    .heroContent h1 {
+        font-size: 41px;
+    }
+
+    .storyHeading h2,
+    .editorialText h2,
+    .sectionHeading h2,
+    .philosophyContent h2 {
+        font-size: 37px;
+    }
+
+    .closing h2 {
+        font-size: 44px;
+    }
+}

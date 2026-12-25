@@ -1,0 +1,308 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  top: -1px;
+
+  /* Se adapta al ancho y a la altura disponible */
+  height: min(56.25vw, 100svh);
+  aspect-ratio: auto;
+
+  margin-top: -90px;
+  padding-top: 90px;
+
+  overflow: hidden;
+  background-color: var(--color-sand);
+}
+
+/* FOTOGRAFÍA */
+
+/* FOTOGRAFÍA */
+
+.picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* CAPA PARA LEGIBILIDAD */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(90deg,
+      rgba(30, 25, 20, 0.48) 0%,
+      rgba(30, 25, 20, 0.25) 38%,
+      rgba(30, 25, 20, 0.04) 75%);
+}
+
+/* CONTENIDO */
+
+.content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 650px;
+  padding: 60px 0 60px 9%;
+
+  color: #fff;
+
+  animation: contentEntrance 0.9s ease both;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 24px;
+
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.content p {
+  max-width: 390px;
+  margin-top: 22px;
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* BOTÓN */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+
+  margin-top: 34px;
+  padding: 16px 22px;
+
+  background-color: var(--color-stone);
+  color: var(--color-black);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.button:hover {
+  background-color: var(--color-olive);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.button span {
+  font-size: 17px;
+}
+
+/* INDICADOR DE DESPLAZAMIENTO */
+
+.scrollIndicator {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 9%;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: white;
+}
+
+.scrollIndicator span {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.scrollLine {
+  width: 45px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+
+
+/* ANIMACIÓN */
+
+@keyframes contentEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+  .content {
+    padding-left: 7%;
+  }
+
+  .scrollIndicator {
+    left: 7%;
+  }
+}
+
+/* Tablets y pantallas intermedias */
+@media (min-width: 601px) and (max-width: 950px) {
+  .hero {
+    min-height: 460px;
+  }
+
+  .content {
+    max-width: 540px;
+    padding: 35px 0 85px 7%;
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .content h1 {
+    font-size: clamp(40px, 5.2vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+  }
+
+  .content p {
+    max-width: 340px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .button {
+    margin-top: 24px;
+    padding: 14px 18px;
+    gap: 24px;
+    font-size: 12px;
+  }
+
+  .scrollIndicator {
+    left: 7%;
+    bottom: 22px;
+  }
+
+  .scrollIndicator span {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+  .hero {
+    height: 100svh;
+    min-height: 0;
+    margin-top: -75px;
+    padding-top: 75px;
+    align-items: flex-end;
+  }
+
+  .image {
+    object-position: center 40%;
+  }
+
+  .overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(30, 25, 20, 0.05) 20%,
+      rgba(30, 25, 20, 0.10) 40%,
+      rgba(30, 25, 20, 0.55) 70%,
+      rgba(30, 25, 20, 0.72) 100%
+    );
+  }
+
+  .content {
+    width: 100%;
+    max-width: none;
+    margin-top: auto;
+    padding: 0 7% 55px;
+    color: white;
+  }
+
+  .eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .content h1 {
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+
+  .content p {
+    max-width: 310px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .button {
+    margin-top: 18px;
+    padding: 14px 18px;
+    gap: 22px;
+    font-size: 12px;
+  }
+
+  .scrollIndicator {
+    display: flex;
+    left: 7%;
+    bottom: 22px;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}

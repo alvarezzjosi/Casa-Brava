@@ -1,0 +1,249 @@
+
+.footer {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #4D5140;
+  color: #F5F3EE;
+  padding: 75px 6% 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* PARTE SUPERIOR */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 70px;
+  padding-bottom: 65px;
+  min-width: 0;
+}
+
+.brand {
+  width: 290px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.logoLink {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand p {
+  max-width: 260px;
+  margin: 22px 0 0;
+  color: #D9D2C5;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ENLACES */
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 35px;
+  flex: 1;
+  min-width: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+}
+
+.column h3 {
+  margin: 0 0 7px;
+  color: #D9D2C5;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.column a {
+  max-width: 100%;
+  color: #F5F3EE;
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color 0.25s ease;
+}
+
+.column a:hover {
+  color: #D9D2C5;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.socialLink svg {
+  flex-shrink: 0;
+}
+
+/* PARTE INFERIOR */
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(245, 243, 238, 0.2);
+}
+
+.bottom span {
+  color: #D9D2C5;
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+/* FIRMA NEXTLAB */
+
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.75;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+.credit:hover {
+  opacity: 1;
+}
+
+.credit span {
+  color: #D9D2C5;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.credit img {
+  display: block;
+  width: 76px;
+  height: auto;
+}
+
+/* TABLET Y PANTALLAS MEDIANAS */
+
+@media (max-width: 1100px) {
+  .footer {
+    padding: 65px 5% 25px;
+  }
+
+  .top {
+    flex-direction: column;
+    gap: 45px;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .logo {
+    width: 190px;
+  }
+
+  .links {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+  }
+}
+
+/* TABLETS MÁS ESTRECHAS */
+
+@media (max-width: 760px) and (min-width: 601px) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 25px;
+  }
+}
+
+/* MÓVIL */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 55px 6% 22px;
+  }
+
+  .top {
+    flex-direction: column;
+    gap: 45px;
+    padding-bottom: 45px;
+  }
+
+  .brand {
+    max-width: 100%;
+  }
+
+  .logo {
+    width: 205px;
+  }
+
+  .brand p {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 20px;
+  }
+
+  .column {
+    gap: 13px;
+  }
+
+  .column h3 {
+    font-size: 9px;
+  }
+
+  .column a {
+    font-size: 12px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bottom span {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+
+  .credit span {
+    font-size: 12px;
+  }
+
+  .credit img {
+    width: 70px;
+  }
+}

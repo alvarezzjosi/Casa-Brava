@@ -1,0 +1,194 @@
+
+.newArrivals {
+    width: 100%;
+    padding: 100px 6%;
+    background-color: #F5F3EE;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Encabezado */
+
+.heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 13px;
+    color: #777B63;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    margin: 0;
+    color: #242321;
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.heading p {
+    margin: 10px 0 0;
+    color: #77736D;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.viewAll {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #777B63;
+    color: #242321;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.viewAll:hover {
+    color: #777B63;
+}
+
+/* Grilla */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Botón descubrir más */
+
+.discoverButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: fit-content;
+    margin: 48px auto 0;
+    padding: 15px 26px;
+    border: 1px solid #242321;
+    background: transparent;
+    color: #242321;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.discoverButton:hover {
+    background: #777B63;
+    border-color: #777B63;
+    color: #FFFFFF;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+    .newArrivals {
+        padding: 75px 5%;
+    }
+
+    .heading {
+        margin-bottom: 30px;
+    }
+}
+
+/* Carrusel horizontal en tablet */
+
+@media (min-width: 601px) and (max-width: 950px) {
+    .grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 43%;
+        grid-template-columns: none;
+        gap: 18px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 12px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .grid > * {
+        scroll-snap-align: start;
+    }
+}
+
+/* Móvil */
+
+@media (max-width: 600px) {
+    .newArrivals {
+        padding: 65px 5%;
+    }
+
+    .heading {
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .heading h2 {
+        font-size: 30px;
+    }
+
+    .heading p {
+        max-width: 260px;
+        font-size: 12px;
+    }
+
+    .viewAll {
+        flex-shrink: 0;
+        margin-top: 29px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    /* Carrusel horizontal */
+
+    .grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 43%;
+        grid-template-columns: none;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 12px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .grid > * {
+        scroll-snap-align: start;
+    }
+
+    .discoverButton {
+        margin-top: 36px;
+        padding: 14px 22px;
+        font-size: 10px;
+    }
+}

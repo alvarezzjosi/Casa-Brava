@@ -1,0 +1,394 @@
+.header {
+    position: sticky;
+    top: var(--announcement-offset, 0px);
+    z-index: 100;
+
+    width: 100%;
+
+    background-color: var(--color-stone);
+    border-bottom: 1px solid var(--color-sand);
+
+    transition:
+        top 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.headerTransparent {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+/* NAVBAR OPACO AL INTERACTUAR */
+
+.headerTransparent:hover {
+  background-color: var(--color-stone);
+  border-bottom-color: var(--color-sand);
+}
+
+.headerTransparent:hover .links a,
+.headerTransparent:hover .actions button,
+.headerTransparent:hover .actions a,
+.headerTransparent:hover .menuButton {
+  color: var(--color-black);
+}
+
+.headerTransparent:hover .logo img {
+  filter: none;
+}
+
+/* Enlaces e iconos blancos sobre el Hero */
+
+.headerTransparent .links a,
+.headerTransparent .actions button,
+.headerTransparent .actions a,
+.headerTransparent .menuButton {
+  color: white;
+}
+
+/* Logo blanco sobre la fotografía */
+
+.headerTransparent .logo img {
+  filter: brightness(0) invert(1);
+}
+
+/* NAVBAR PRINCIPAL */
+
+.navbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+
+  width: 100%;
+  height: 90px;
+  padding: 0 6%;
+}
+
+/* LADO IZQUIERDO */
+
+.left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.links a {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.links a:hover {
+  opacity: 0.6;
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  display: block;
+  width: 210px;
+  height: auto;
+}
+
+/* ICONOS */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.actions button,
+.actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: none;
+
+  color: var(--color-black);
+  cursor: pointer;
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.actions button:hover,
+.actions a:hover {
+  opacity: 0.55;
+}
+
+.actions svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.5;
+}
+
+.favoriteAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BOTÓN HAMBURGUESA */
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: none;
+
+  color: var(--color-black);
+  cursor: pointer;
+}
+
+.menuButton svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.5;
+}
+
+/* BUSCADOR */
+
+.searchBar {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  width: 100%;
+  padding: 20px 6%;
+
+  background-color: var(--color-stone);
+  border-top: 1px solid var(--color-sand);
+  box-shadow: 0 12px 24px rgba(36, 35, 33, 0.06);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.searchBarOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.searchBar form {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.searchBar form>svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.5;
+}
+
+.searchBar input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--color-black);
+  font-size: 15px;
+}
+
+.searchBar button {
+  border: none;
+  background: none;
+
+  color: var(--color-black);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* MENÚ MÓVIL */
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  padding: 0 5%;
+
+  background-color: var(--color-stone);
+  border-top: 1px solid var(--color-sand);
+  box-shadow: 0 12px 24px rgba(36, 35, 33, 0.06);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.mobileMenuOpen {
+  padding-top: 12px;
+  padding-bottom: 12px;
+
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobileMenu a {
+  display: block;
+
+  padding: 15px 0;
+  border-bottom: 1px solid var(--color-sand);
+
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mobileMenu a:last-child {
+  border-bottom: none;
+}
+
+/* INDICADOR DE PRODUCTOS EN EL CARRITO */
+
+.cartAction {
+    position: relative;
+}
+
+.cartCount {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+
+    border-radius: 50%;
+    background: var(--color-olive);
+    color: white;
+
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* TABLETS Y MÓVILES */
+
+@media (max-width: 950px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .logo img {
+    width: 180px;
+  }
+
+  .actions {
+    gap: 18px;
+  }
+
+  /* Favoritos pasa al menú */
+  .actions .favoriteAction {
+    display: none;
+  }
+}
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 75px;
+    padding: 0 4%;
+  }
+
+  .logo img {
+    width: 135px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+
+  .actions svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .menuButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .searchBar {
+    padding: 16px 5%;
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .links a,
+  .actions button,
+  .actions a,
+  .searchBar,
+  .mobileMenu {
+    transition: none;
+  }
+}
