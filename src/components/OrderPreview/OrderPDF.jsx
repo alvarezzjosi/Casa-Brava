@@ -21,6 +21,13 @@ import wideLegNegroImagen from '../../assets/pdf/productos/pantalon-wide-leg-neg
 import wideLegBeigeImagen from '../../assets/pdf/productos/pantalon-wide-leg-beige-frente.jpg';
 import wideLegMarronImagen from '../../assets/pdf/productos/pantalon-wide-leg-marron-frente.jpg';
 
+import camisaBlancaImagen from '../../assets/pdf/productos/camisa-blanca-frente.jpg';
+import camisaBeigeImagen from '../../assets/pdf/productos/camisa-beige-frente.jpg';
+import camisaCelesteImagen from '../../assets/pdf/productos/camisa-celeste-frente.jpg';
+
+import cargoNegroImagen from '../../assets/pdf/productos/pantalon-cargo-negro-frente.jpg';
+import cargoVerdeMilitarImagen from '../../assets/pdf/productos/pantalon-cargo-verde-militar-frente.jpg';
+import cargoArenaImagen from '../../assets/pdf/productos/pantalon-cargo-arena-frente.jpg';
 
 const productImages = {
     'remera-oversized': remeraImagen,
@@ -35,6 +42,18 @@ const productImages = {
         Negro: wideLegNegroImagen,
         Beige: wideLegBeigeImagen,
         Marrón: wideLegMarronImagen,
+    },
+
+    'camisa-relaxed-fit': {
+        Blanco: camisaBlancaImagen,
+        Beige: camisaBeigeImagen,
+        Celeste: camisaCelesteImagen,
+    },
+
+    'pantalon-cargo': {
+        Negro: cargoNegroImagen,
+        'Verde militar': cargoVerdeMilitarImagen,
+        Arena: cargoArenaImagen,
     },
 };
 

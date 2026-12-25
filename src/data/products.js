@@ -37,6 +37,15 @@ import camisaBeigeAtras from '../assets/productos/camisa-beige-atras.webp';
 import camisaCelesteFrente from '../assets/productos/camisa-celeste-frente.webp';
 import camisaCelesteAtras from '../assets/productos/camisa-celeste-atras.webp';
 
+import cargoNegroFrente from '../assets/productos/pantalon-cargo-negro-frente.webp';
+import cargoNegroAtras from '../assets/productos/pantalon-cargo-negro-atras.webp';
+
+import cargoVerdeMilitarFrente from '../assets/productos/pantalon-cargo-verde-militar-frente.webp';
+import cargoVerdeMilitarAtras from '../assets/productos/pantalon-cargo-verde-militar-atras.webp';
+
+import cargoArenaFrente from '../assets/productos/pantalon-cargo-arena-frente.webp';
+import cargoArenaAtras from '../assets/productos/pantalon-cargo-arena-atras.webp';
+
 const products = [
     {
         id: 'remera-oversized',
@@ -199,6 +208,42 @@ const products = [
         sizes: ['S', 'M', 'L', 'XL'],
         frontImage: cardiganFrente,
         backImage: cardiganAtras,
+    },
+    {
+        id: 'pantalon-cargo',
+        type: 'Pantalones',
+        sales: 19,
+        name: 'Pantalón cargo',
+        category: 'Hombre',
+        price: 'Gs. 269.000',
+        description:
+            'Un pantalón cargo de diseño contemporáneo, con bolsillos laterales funcionales y un corte cómodo y versátil. Ideal para crear conjuntos casuales con personalidad.',
+
+        colors: [
+            {
+                name: 'Negro',
+                hex: '#242321',
+                frontImage: cargoNegroFrente,
+                backImage: cargoNegroAtras,
+            },
+            {
+                name: 'Verde militar',
+                hex: '#646B50',
+                frontImage: cargoVerdeMilitarFrente,
+                backImage: cargoVerdeMilitarAtras,
+            },
+            {
+                name: 'Arena',
+                hex: '#C8B99F',
+                frontImage: cargoArenaFrente,
+                backImage: cargoArenaAtras,
+            },
+        ],
+
+        sizes: ['36', '38', '40', '42', '44'],
+
+        frontImage: cargoNegroFrente,
+        backImage: cargoNegroAtras,
     },
     {
         id: 'cartera',
