@@ -229,9 +229,11 @@ function Carrito() {
                                     </div>
 
                                     <div className={`${styles.priceDetails} ${styles.mobilePrice}`}>
-                                        <span>
-                                            Gs. {formatPrice(item.price)} c/u
-                                        </span>
+                                        {item.quantity > 1 && (
+                                            <span>
+                                                Gs. {formatPrice(item.price)} c/u
+                                            </span>
+                                        )}
 
                                         <strong>
                                             Gs. {formatPrice(parsePrice(item.price) * item.quantity)}
@@ -285,9 +287,17 @@ function Carrito() {
                                     </div>
                                 </div>
 
-                                <span className={styles.desktopPrice}>
-                                    Gs. {formatPrice(item.price)}
-                                </span>
+                                <div className={`${styles.priceDetails} ${styles.desktopPrice}`}>
+                                    {item.quantity > 1 && (
+                                        <span>
+                                            Gs. {formatPrice(item.price)} c/u
+                                        </span>
+                                    )}
+
+                                    <strong>
+                                        Gs. {formatPrice(parsePrice(item.price) * item.quantity)}
+                                    </strong>
+                                </div>
                             </article>
                         ))}
 

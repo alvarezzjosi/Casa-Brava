@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -7,7 +6,16 @@ import ProductCard from '../ProductCard/ProductCard';
 
 import products from '../../data/products';
 
+const featuredIds = [
+    'remera-oversized',
+    'jean-recto',
+    'pantalon-sastrero',
+    'cinturon-cuero',
+];
 
+const featuredProducts = featuredIds
+    .map(id => products.find(product => product.id === id))
+    .filter(Boolean);
 
 function FeaturedProducts() {
     return (
@@ -33,7 +41,7 @@ function FeaturedProducts() {
                 </div>
 
                 <div className={styles.grid}>
-                    {products.slice(0, 4).map((product) => (
+                    {featuredProducts.map((product) => (
                         <ProductCard key={product.id} product={product} />
                     ))}
                 </div>

@@ -198,9 +198,11 @@ function CartDrawer({ isOpen, onClose }) {
                                             </div>
 
                                             <div className={styles.priceDetails}>
-                                                <span className={styles.unitPrice}>
-                                                    Gs. {formatPrice(item.price)} c/u
-                                                </span>
+                                                {item.quantity > 1 && (
+                                                    <span className={styles.unitPrice}>
+                                                        Gs. {formatPrice(item.price)} c/u
+                                                    </span>
+                                                )}
 
                                                 <strong className={styles.lineTotal}>
                                                     Gs. {formatPrice(

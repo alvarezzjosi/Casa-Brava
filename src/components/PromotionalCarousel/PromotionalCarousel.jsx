@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import nuevaTemporada from '../../assets/banner-nueva-temporada.webp';
@@ -58,9 +57,14 @@ const banners = [
     },
 ];
 
+const SWIPE_THRESHOLD = 50;
+
 function PromotionalCarousel() {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
+    const [isTouching, setIsTouching] = useState(false);
+
+    const touchStart = useRef(null);
 
     function previousSlide() {
         setActiveIndex((current) =>
@@ -74,17 +78,71 @@ function PromotionalCarousel() {
         );
     }
 
-    useEffect(() => {
-        if (isPaused) return;
+    // Detectar el inicio del gesto táctil.
+    function handleTouchStart(event) {
+        setIsTouching(true);
 
-        const interval = setInterval(() => {
+        if (event.touches.length !== 1) {
+            touchStart.current = null;
+            return;
+        }
+
+        touchStart.current = {
+            x: event.touches[0].clientX,
+            y: event.touches[0].clientY,
+        };
+    }
+
+    // Detectar la dirección del desplazamiento.
+    function handleTouchEnd(event) {
+        if (event.touches.length > 0) return;
+
+        setIsTouching(false);
+
+        const start = touchStart.current;
+        touchStart.current = null;
+
+        if (!start) return;
+
+        const end = event.changedTouches[0];
+
+        if (!end) return;
+
+        const deltaX = end.clientX - start.x;
+        const deltaY = end.clientY - start.y;
+
+        // Evitar cambios de banner al hacer scroll vertical.
+        if (
+            Math.abs(deltaX) < SWIPE_THRESHOLD ||
+            Math.abs(deltaX) <= Math.abs(deltaY) * 1.2
+        ) {
+            return;
+        }
+
+        if (deltaX < 0) {
+            nextSlide();
+        } else {
+            previousSlide();
+        }
+    }
+
+    function handleTouchCancel() {
+        touchStart.current = null;
+        setIsTouching(false);
+    }
+
+    // Reproducción automática.
+    useEffect(() => {
+        if (isPaused || isTouching) return;
+
+        const timer = setTimeout(() => {
             setActiveIndex((current) =>
                 (current + 1) % banners.length
             );
         }, 5000);
 
-        return () => clearInterval(interval);
-    }, [isPaused]);
+        return () => clearTimeout(timer);
+    }, [activeIndex, isPaused, isTouching]);
 
     return (
         <section
@@ -99,7 +157,12 @@ function PromotionalCarousel() {
                 }
             }}
         >
-            <div className={styles.viewport}>
+            <div
+                className={styles.viewport}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                onTouchCancel={handleTouchCancel}
+            >
                 <div
                     className={styles.track}
                     style={{
@@ -126,6 +189,7 @@ function PromotionalCarousel() {
                                 <img
                                     src={banner.image}
                                     alt={banner.alt}
+                                    draggable={false}
                                 />
                             </picture>
 

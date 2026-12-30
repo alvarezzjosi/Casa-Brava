@@ -156,12 +156,9 @@
 
 .desktopPrice {
     align-self: start;
+    align-items: flex-end;
     padding-top: 4px;
-    color: var(--color-black);
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
+    text-align: right;
 }
 
 /* ACCIONES DEL PRODUCTO */

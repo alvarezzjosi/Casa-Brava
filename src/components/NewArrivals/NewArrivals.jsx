@@ -7,6 +7,16 @@ import ProductCard from '../ProductCard/ProductCard';
 
 import products from '../../data/products';
 
+const newArrivalIds = [
+    'buzo-oversized',
+    'cardigan-tejido',
+    'cartera',
+];
+
+const newArrivals = newArrivalIds
+    .map(id => products.find(product => product.id === id))
+    .filter(Boolean);
+
 function NewArrivals() {
     return (
         <section className={styles.newArrivals}>
@@ -31,7 +41,7 @@ function NewArrivals() {
                 </div>
 
                 <div className={styles.grid}>
-                    {products.slice(4).map((product) => (
+                    {newArrivals.map(product => (
                         <ProductCard key={product.id} product={product} />
                     ))}
                 </div>
