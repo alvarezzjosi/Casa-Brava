@@ -46,7 +46,7 @@
     line-height: 1.6;
 }
 
-/* CATÃƒÆ’Ã‚ÂLOGO Y CATEGORÃƒÆ’Ã‚ÂAS */
+/* CATÃLOGO Y CATEGORÃAS */
 
 .container {
     padding: 35px 6% 100px;
@@ -155,7 +155,7 @@
     color: #89857C;
 }
 
-/* Evita que el navegador duplique el botÃƒÆ’Ã‚Â³n personalizado de limpiar. */
+/* Evita que el navegador duplique el botÃ³n personalizado de limpiar. */
 .search input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
@@ -562,7 +562,7 @@
     flex-shrink: 0;
 }
 
-/* PRODUCTOS Y ESTADO VACÃƒÆ’Ã‚ÂO */
+/* PRODUCTOS Y ESTADO VACÃO */
 
 .productGrid {
     display: grid;
@@ -724,7 +724,7 @@
     }
 
     .search input {
-        /* Evita el zoom automÃƒÆ’Ã‚Â¡tico de Safari al enfocar el campo. */
+        /* Evita el zoom automÃ¡tico de Safari al enfocar el campo. */
         font-size: 16px;
     }
 
@@ -787,5 +787,245 @@
     .page *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* Barra del catÃ¡logo. En su posiciÃ³n original mantiene el diseÃ±o de la tienda. */
+.catalogBar {
+    display: flow-root;
+    z-index: 10;
+    top: calc(var(--nav-height) + var(--announcement-offset, 0px));
+    transition: top 0.3s ease;
+}
+
+.catalogBar[data-compact] {
+    position: sticky;
+    display: grid;
+    grid-template-columns: auto minmax(160px, 1fr) auto auto auto;
+    grid-template-areas: "categories search results filter sort";
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    background: var(--color-stone);
+    border-bottom: 1px solid var(--color-sand);
+}
+
+/* Extendemos el fondo hasta los bordes sin ensanchar el documento. */
+.catalogBar[data-compact]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: 0 0 0 100vmax var(--color-stone);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+}
+
+.catalogBar[data-compact] .toolbar,
+.catalogBar[data-compact] .controls {
+    display: contents;
+}
+
+.catalogBar[data-compact] .categories {
+    grid-area: categories;
+    gap: clamp(16px, 1.6vw, 28px);
+    padding: 0;
+    margin-right: clamp(8px, 1.5vw, 24px);
+}
+
+.catalogBar[data-compact] .categoryButton {
+    font-size: 13px;
+}
+
+.catalogBar[data-compact] .search {
+    grid-area: search;
+    max-width: 330px;
+}
+
+.catalogBar[data-compact] .results {
+    grid-area: results;
+    margin: 0;
+    gap: 6px;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+}
+
+.catalogBar[data-compact] .clearButton {
+    justify-content: center;
+    width: 30px;
+    height: 34px;
+}
+
+.catalogBar[data-compact] .clearButton span,
+.catalogBar[data-compact] .statusSuffix {
+    display: none;
+}
+
+.catalogBar[data-compact] .filterSelect {
+    grid-area: filter;
+    min-width: 146px;
+}
+
+.catalogBar[data-compact] .sortSelect {
+    grid-area: sort;
+    min-width: 216px;
+}
+
+.catalogBar[data-compact] :is(.search, .selectTrigger) {
+    min-height: 40px;
+    border-radius: 24px;
+    padding-inline: 14px;
+}
+
+.catalogBar[data-compact] :is(.filterPanel, .sortOptions) {
+    max-height: min(550px, 100dvh - var(--nav-height) - var(--bar-height) - 46px);
+}
+
+.catalogBar[data-compact] .sortOptions {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.container :is(.productGrid, .activeFilters) :is(a, button) {
+    scroll-margin-top: calc(var(--nav-height) + var(--bar-height, 110px) + 44px);
+}
+
+@media (max-width: 1099px) {
+    .catalogBar[data-compact] {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "categories results" "controls controls";
+        gap: 8px;
+        padding: 6px 0 10px;
+    }
+
+    .catalogBar[data-compact] .categories {
+        justify-content: flex-start;
+        margin: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .catalogBar[data-compact] .controls {
+        grid-area: controls;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "search filter sort";
+        gap: 8px;
+        position: relative;
+    }
+
+    .catalogBar[data-compact] .search {
+        max-width: none;
+    }
+
+    .catalogBar[data-compact] .categoryButton {
+        min-height: 34px;
+        padding: 8px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalogBar[data-compact] .categories {
+        gap: clamp(10px, 3vw, 18px);
+    }
+
+    .catalogBar[data-compact] .categoryButton {
+        font-size: clamp(11px, 3.1vw, 13px);
+    }
+
+    .catalogBar[data-compact] .results p {
+        font-size: 11px;
+    }
+
+    .catalogBar[data-compact] :is(.filterSelect, .sortSelect) {
+        min-width: 0;
+    }
+
+    .catalogBar[data-compact] .filterSelect {
+        position: static;
+    }
+
+    .catalogBar[data-compact] .filterPanel {
+        width: min(350px, 100%);
+        left: auto;
+        right: 0;
+    }
+
+    .catalogBar[data-compact] :is(.search, .selectTrigger) {
+        gap: 6px;
+        padding: 4px 10px;
+    }
+
+    .catalogBar[data-compact] .search input {
+        text-overflow: ellipsis;
+    }
+
+    .catalogBar[data-compact] .search input::placeholder {
+        font-size: 13px;
+    }
+
+    .catalogBar[data-compact] .sortSuffix,
+    .catalogBar[data-compact] .sortLabel strong {
+        display: none;
+    }
+
+    .catalogBar[data-compact] .sortLabel > span {
+        font-size: 12px;
+        color: var(--color-black);
+    }
+}
+
+@media (max-width: 540px) {
+    .catalogBar[data-compact] .filterText,
+    .catalogBar[data-compact] .filterSelect .selectArrow {
+        display: none;
+    }
+
+    .catalogBar[data-compact] .filterLabel > svg {
+        display: block;
+    }
+
+    .catalogBar[data-compact] .filterSelect .selectTrigger {
+        min-width: 40px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 359px) {
+    .catalogBar[data-compact] .results {
+        gap: 0;
+    }
+
+    .catalogBar[data-compact] .clearButton {
+        width: 22px;
+    }
+
+    .catalogBar[data-compact] .controls {
+        gap: 5px;
+    }
+}
+
+@media (max-height: 480px) {
+    /* En horizontal, se puede desplazar el panel completo hasta Ver productos. */
+    .catalogBar[data-compact] .filterPanel {
+        display: block;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .catalogBar[data-compact] .filterBody {
+        overflow: visible;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .catalogBar[data-compact] {
+        animation: barIn 160ms ease-out;
+    }
+
+    @keyframes barIn {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 }

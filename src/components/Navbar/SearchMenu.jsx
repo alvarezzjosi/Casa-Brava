@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router';
 import { ArrowRight, ArrowUpRight, Heart, Search, X } from 'lucide-react';
 import { useFavorites } from '../../context/FavoritesContext';
+import { CatalogPreview } from '../ProductCard/ProductCard';
 import products from '../../data/products';
 import logo from '../../assets/casa-brava-header.svg';
 import { normalize, normalizeQuery, recommendProducts, searchCatalog } from '../../data/catalogSearch';
@@ -101,16 +102,8 @@ function Shelf({ title, items, to, more, search = '', color }) {
           const favorite = isFavorite(product.id);
           return (
             <article key={product.id + ':' + (color || '')} className={styles.searchCard}>
-              <Link to={`/producto/${product.id}${search}`}>
-                <div className={styles.photo}>
-                  <img src={variant?.frontImage || product.frontImage} alt=""
-                    width="360" height="360" loading="lazy" />
-                </div>
-                <div className={styles.caption}>
-                  <span>{product.name}</span>
-                  <span>{product.price}</span>
-                </div>
-              </Link>
+              <CatalogPreview product={product} search={search} variant={variant}
+                captionClassName={styles.caption} />
               <button type="button" className={styles.save}
                 aria-label={`${favorite ? 'Quitar de' : 'Agregar a'} favoritos · ${product.name}`}
                 aria-pressed={favorite} onClick={() => toggleFavorite(product)}>

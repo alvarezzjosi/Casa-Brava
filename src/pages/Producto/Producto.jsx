@@ -433,3 +433,5 @@ function ProductDetails({ product, initialColor, storeUrl }) {
         </>
     );
 }
+
+export default Producto;

@@ -17,7 +17,68 @@ import Toast from '../Toast/Toast';
 
 import styles from './ProductCard.module.css';
 
-function ProductCard({ product, showCartButton = false, previewBack = false }) {
+// Se comparte entre las tarjetas de Tienda y las del buscador.
+// La variante elegida aquí es local a la tarjeta y no cambia los filtros.
+export function CatalogPreview({ product, search, variant, searchColor, captionClassName }) {
+    const [choice, setChoice] = useState(null);
+    const colors = product.colors || [];
+    const defaultColor = colors.find((color) => color.frontImage === product.frontImage) || colors[0];
+    const initial = variant || colors.find((color) => color.name === searchColor) || defaultColor;
+    const current = choice || initial;
+    const inSearch = Boolean(captionClassName);
+    let url = `/producto/${product.id}${search}`;
+
+    if (current && current !== (variant || defaultColor)) {
+        const params = new URLSearchParams(search);
+        params.set('variante', current.name);
+        url = `/producto/${product.id}?${params}`;
+    }
+
+    return (
+        <div className={styles.catalogPreview}>
+            <Link
+                to={url}
+                className={styles.cardLink}
+                aria-label={[`Ver ${product.name}`, current?.name, product.price].filter(Boolean).join(', ')}
+            >
+                <div className={styles.imageContainer}>
+                    <img
+                        src={current?.frontImage || product.frontImage}
+                        alt={`${product.name}, vista frontal`}
+                        className={styles.frontImage}
+                        loading={inSearch ? 'lazy' : undefined}
+                    />
+                </div>
+            </Link>
+
+            <div className={`${captionClassName || styles.productInfo} ${styles.colorInfo}`}>
+                <div className={styles.colorRow}>
+                    {colors.length > 0 && (
+                        <div className={styles.swatches} role="group" aria-label={`Colores de ${product.name}`}>
+                            {colors.map((color) => (
+                                <button
+                                    type="button"
+                                    key={color.name}
+                                    className={styles.swatch}
+                                    style={{ '--tone': color.hex }}
+                                    title={color.name}
+                                    aria-label={color.name}
+                                    aria-pressed={current.name === color.name}
+                                    onClick={() => setChoice(color)}
+                                />
+                            ))}
+                        </div>
+                    )}
+                    {!inSearch && <span className={styles.category}>{product.category}</span>}
+                </div>
+                <span className={inSearch ? undefined : styles.productName}>{product.name}</span>
+                <span className={inSearch ? undefined : styles.price}>{product.price}</span>
+            </div>
+        </div>
+    );
+}
+
+function ProductCard({ product, showCartButton = false, previewBack = false, showColors = false, searchColor }) {
     const { toggleFavorite, isFavorite } = useFavorites();
     const { cart, addToCart } = useCart();
 
@@ -106,32 +167,42 @@ function ProductCard({ product, showCartButton = false, previewBack = false }) {
     return (
         <>
             <article className={styles.card}>
-                <Link
-                    to={productUrl}
-                    className={previewBack ? styles.previewLink : styles.cardLink}
-                    aria-label={`Ver ${product.name}, ${product.category}, ${product.price}`}
-                >
-                    <div className={styles.imageContainer}>
-                        <img
-                            src={frontImage}
-                            alt={`${product.name}, vista frontal`}
-                            className={styles.frontImage}
-                        />
-                        {previewBack && (
+                {showColors ? (
+                    <CatalogPreview
+                        key={variant?.name || searchColor || ''}
+                        product={product}
+                        search={catalogSearch}
+                        variant={variant}
+                        searchColor={searchColor}
+                    />
+                ) : (
+                    <Link
+                        to={productUrl}
+                        className={previewBack ? styles.previewLink : styles.cardLink}
+                        aria-label={`Ver ${product.name}, ${product.category}, ${product.price}`}
+                    >
+                        <div className={styles.imageContainer}>
                             <img
-                                src={backImage}
-                                alt={`${product.name}, vista posterior`}
-                                className={styles.backImage}
+                                src={frontImage}
+                                alt={`${product.name}, vista frontal`}
+                                className={styles.frontImage}
                             />
-                        )}
-                    </div>
+                            {previewBack && (
+                                <img
+                                    src={backImage}
+                                    alt={`${product.name}, vista posterior`}
+                                    className={styles.backImage}
+                                />
+                            )}
+                        </div>
 
-                    <div className={styles.productInfo}>
-                        <span className={styles.category}>{product.category}</span>
-                        <span className={styles.productName}>{product.name}</span>
-                        <span className={styles.price}>{product.price}</span>
-                    </div>
-                </Link>
+                        <div className={styles.productInfo}>
+                            <span className={styles.category}>{product.category}</span>
+                            <span className={styles.productName}>{product.name}</span>
+                            <span className={styles.price}>{product.price}</span>
+                        </div>
+                    </Link>
+                )}
 
                 <button
                     type="button"

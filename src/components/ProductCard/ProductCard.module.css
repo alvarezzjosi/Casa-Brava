@@ -589,3 +589,131 @@
         height: 78px;
     }
 }
+
+/* Muestras de color en la tienda y el menÃº de bÃºsqueda */
+.catalogPreview {
+    position: relative;
+}
+
+.catalogPreview > .cardLink {
+    height: auto;
+}
+
+/* El enlace cubre tambiÃ©n la informaciÃ³n, sin anidar botones en el enlace. */
+.catalogPreview > .cardLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.catalogPreview .colorInfo {
+    padding-top: 8px;
+    min-width: 0;
+}
+
+.colorRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0 6px;
+    margin-bottom: 3px;
+}
+
+.colorRow .category {
+    margin: 0;
+}
+
+.swatches {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -4px;
+}
+
+.swatches .swatch {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 30px;
+    min-width: 28px;
+    min-height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.swatch::before,
+.swatch::after {
+    content: '';
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    border-radius: 50%;
+}
+
+.swatch::before {
+    width: 14px;
+    height: 14px;
+    background: var(--tone);
+    box-shadow: inset 0 0 0 1px rgba(36, 35, 33, 0.15);
+}
+
+.swatch::after {
+    width: 20px;
+    height: 20px;
+    border: 1px solid transparent;
+    transition: border-color 160ms ease;
+}
+
+.swatch[aria-pressed="true"]::after {
+    border-color: var(--color-black);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .swatch[aria-pressed="false"]:hover::after {
+        border-color: #aaa597;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalogPreview .colorInfo {
+        padding-top: 5px;
+    }
+
+    .colorRow {
+        margin-bottom: 2px;
+    }
+
+    .swatches {
+        margin-left: -6px;
+    }
+
+    .swatches .swatch {
+        width: 32px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 384px) {
+    /* Mantener las tres muestras y la categorÃ­a en la misma lÃ­nea. */
+    .productInfo .colorRow {
+        column-gap: 4px;
+    }
+
+    .colorRow .category {
+        letter-spacing: 0.4px;
+    }
+
+    .productInfo .swatches {
+        --target: clamp(24px, 12.5vw - 16px, 32px);
+        margin-left: calc(10px - var(--target) / 2);
+    }
+
+    .productInfo .swatch {
+        width: var(--target);
+        min-width: 24px;
+    }
+}

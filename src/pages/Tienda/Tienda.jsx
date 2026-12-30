@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Check, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 
@@ -52,7 +52,79 @@ const sizeOptions = unique(
 
 const filterKeys = ['price', 'type', 'size', 'color'];
 
+// La barra usa los mismos controles en ambos tamaños. Reservamos el espacio
+// que libera al compactarse para que las fotos no salten durante el scroll.
+function useCatalogBar() {
+    const spacerRef = useRef(null);
+    const barRef = useRef(null);
+    const resultsTop = useRef(0);
+    const resultsGap = 16;
+
+    useLayoutEffect(() => {
+        const spacer = spacerRef.current;
+        const bar = barRef.current;
+        const header = document.querySelector('#root > div > header');
+        if (!header) return;
+
+        const catalog = bar.parentElement;
+        let expandedHeight = 0;
+
+        function measure() {
+            // Al subir vuelven los 32 px de anuncios. Dejamos 16 px para los filtros activos.
+            resultsTop.current = header.offsetHeight + 32;
+            catalog.style.setProperty('--nav-height', header.offsetHeight + 'px');
+            if (!bar.hasAttribute('data-compact')) return;
+            const height = bar.offsetHeight;
+            spacer.style.height = Math.max(0, expandedHeight - height - resultsGap) + 'px';
+            bar.style.marginBottom = resultsGap + 'px';
+            catalog.style.setProperty('--bar-height', height + 'px');
+        }
+
+        function checkPosition() {
+            const marker = spacer.getBoundingClientRect();
+            const navBottom = header.getBoundingClientRect().bottom;
+            if (!bar.hasAttribute('data-compact')) {
+                if (marker.top + bar.offsetHeight > navBottom) return;
+                expandedHeight = bar.offsetHeight;
+                bar.setAttribute('data-compact', '');
+                measure();
+            } else if (marker.bottom > resultsTop.current + 1) {
+                bar.removeAttribute('data-compact');
+                spacer.style.height = '';
+                bar.style.marginBottom = '';
+                catalog.style.removeProperty('--bar-height');
+            }
+        }
+
+        const observer = new ResizeObserver(measure);
+        observer.observe(header);
+        observer.observe(bar);
+        measure();
+        checkPosition();
+        window.addEventListener('scroll', checkPosition, { passive: true });
+        window.addEventListener('resize', checkPosition);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('scroll', checkPosition);
+            window.removeEventListener('resize', checkPosition);
+        };
+    }, []);
+
+    // Al cambiar el listado desde abajo, mostrar los primeros resultados.
+    function showResults() {
+        const bar = barRef.current;
+        if (!bar.hasAttribute('data-compact')) return;
+        const top = spacerRef.current.getBoundingClientRect().bottom;
+        if (top < resultsTop.current) {
+            window.scrollBy({ top: top - resultsTop.current, behavior: 'instant' });
+        }
+    }
+
+    return { spacerRef, barRef, showResults };
+}
+
 function Tienda() {
+    const { spacerRef, barRef, showResults } = useCatalogBar();
     const [searchParams, setSearchParams] = useSearchParams();
     const [openMenu, setOpenMenu] = useState(null);
 
@@ -95,6 +167,7 @@ function Tienda() {
             }
         });
 
+        showResults();
         setSearchParams(next, { replace, preventScrollReset: true });
     }
 
@@ -224,7 +297,7 @@ function Tienda() {
         });
     }, [searchParams, activeCategory, selectedPrice]);
 
-    const { matches, query } = useMemo(
+    const { matches, query, color } = useMemo(
         () => searchCatalog(eligible, searchTerm),
         [eligible, searchTerm]
     );
@@ -290,221 +363,228 @@ function Tienda() {
             <PromotionalCarousel />
 
             <section className={styles.container} id="catalogo" aria-label="Catálogo de productos">
-                <div className={styles.toolbar}>
-                    <div className={styles.categories} aria-label="Categorías">
-                        {categories.map((category) => (
-                            <button
-                                key={category}
-                                type="button"
-                                onClick={() => updateParams({ category: category === 'Todos' ? null : category })}
-                                aria-pressed={activeCategory === category}
-                                className={`${styles.categoryButton} ${activeCategory === category ? styles.categoryActive : ''}`}
-                            >
-                                {category}
-                            </button>
-                        ))}
-                    </div>
+                <div ref={spacerRef} aria-hidden="true" />
+                <div className={styles.catalogBar} ref={barRef}>
+                    <div className={styles.toolbar}>
+                        <div className={styles.categories} role="group" aria-label="Categorías">
+                            {categories.map((category) => (
+                                <button
+                                    key={category}
+                                    type="button"
+                                    onClick={() => updateParams({ category: category === 'Todos' ? null : category })}
+                                    aria-pressed={activeCategory === category}
+                                    className={`${styles.categoryButton} ${activeCategory === category ? styles.categoryActive : ''}`}
+                                >
+                                    {category}
+                                </button>
+                            ))}
+                        </div>
 
-                    <div className={styles.controls}>
-                        <div className={styles.search}>
-                            <Search size={18} strokeWidth={1.6} aria-hidden="true" />
-                            <input
-                                type="search"
-                                aria-label="Buscar productos"
-                                placeholder="Buscar productos..."
-                                value={searchTerm}
-                                onChange={(event) => handleSearch(event.target.value)}
-                            />
-                            {searchTerm && (
+                        <div className={styles.controls}>
+                            <div className={styles.search}>
+                                <Search size={18} strokeWidth={1.6} aria-hidden="true" />
+                                <input
+                                    type="search"
+                                    aria-label="Buscar productos"
+                                    placeholder="Buscar productos..."
+                                    value={searchTerm}
+                                    onChange={(event) => handleSearch(event.target.value)}
+                                />
+                                {searchTerm && (
+                                    <button
+                                        type="button"
+                                        onClick={() => handleSearch('')}
+                                        aria-label="Limpiar búsqueda"
+                                    >
+                                        <X size={16} strokeWidth={1.6} />
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className={styles.filterSelect} ref={filterRef} onBlur={handleMenuBlur}>
                                 <button
                                     type="button"
-                                    onClick={() => handleSearch('')}
-                                    aria-label="Limpiar búsqueda"
+                                    ref={filterTriggerRef}
+                                    aria-label={activeFilterCount ? `Filtrar por (${activeFilterCount})` : 'Filtrar por'}
+                                    className={`${styles.selectTrigger} ${openMenu === 'filter' ? styles.triggerOpen : ''}`}
+                                    onClick={() => setOpenMenu((prev) => prev === 'filter' ? null : 'filter')}
+                                    aria-expanded={openMenu === 'filter'}
+                                    aria-controls={openMenu === 'filter' ? 'catalog-filter-options' : undefined}
                                 >
-                                    <X size={16} strokeWidth={1.6} />
+                                    <span className={styles.filterLabel}>
+                                        <SlidersHorizontal size={16} strokeWidth={1.6} aria-hidden="true" />
+                                        <span className={styles.filterText}>Filtrar por</span>
+                                        {activeFilterCount > 0 && <span className={styles.filterCount}>{activeFilterCount}</span>}
+                                    </span>
+                                    <ChevronDown
+                                        size={15}
+                                        strokeWidth={1.6}
+                                        aria-hidden="true"
+                                        className={`${styles.selectArrow} ${openMenu === 'filter' ? styles.selectArrowOpen : ''}`}
+                                    />
                                 </button>
-                            )}
-                        </div>
 
-                        <div className={styles.filterSelect} ref={filterRef} onBlur={handleMenuBlur}>
-                            <button
-                                type="button"
-                                ref={filterTriggerRef}
-                                className={`${styles.selectTrigger} ${openMenu === 'filter' ? styles.triggerOpen : ''}`}
-                                onClick={() => setOpenMenu((prev) => prev === 'filter' ? null : 'filter')}
-                                aria-expanded={openMenu === 'filter'}
-                                aria-controls={openMenu === 'filter' ? 'catalog-filter-options' : undefined}
-                            >
-                                <span className={styles.filterLabel}>
-                                    <SlidersHorizontal size={16} strokeWidth={1.6} aria-hidden="true" />
-                                    Filtrar por
-                                    {activeFilterCount > 0 && <span className={styles.filterCount}>{activeFilterCount}</span>}
-                                </span>
-                                <ChevronDown
-                                    size={15}
-                                    strokeWidth={1.6}
-                                    aria-hidden="true"
-                                    className={`${styles.selectArrow} ${openMenu === 'filter' ? styles.selectArrowOpen : ''}`}
-                                />
-                            </button>
+                                {openMenu === 'filter' && (
+                                    <div className={styles.filterPanel} id="catalog-filter-options">
+                                        <div className={styles.filterHeader}>
+                                            <strong>Filtrar productos</strong>
+                                            <button type="button" onClick={clearPanelFilters} disabled={!activeFilterCount}>
+                                                Limpiar
+                                            </button>
+                                        </div>
 
-                            {openMenu === 'filter' && (
-                                <div className={styles.filterPanel} id="catalog-filter-options">
-                                    <div className={styles.filterHeader}>
-                                        <strong>Filtrar productos</strong>
-                                        <button type="button" onClick={clearPanelFilters} disabled={!activeFilterCount}>
-                                            Limpiar
-                                        </button>
-                                    </div>
-
-                                    <div className={styles.filterBody}>
-                                        <fieldset className={styles.filterGroup}>
-                                            <legend>Rango de precio</legend>
-                                            {priceOptions.map((option) => (
-                                                <label className={styles.choice} key={option.value}>
-                                                    <input
-                                                        type="radio"
-                                                        name="catalog-price"
-                                                        checked={selectedPrice.value === option.value}
-                                                        onChange={() => updateParams({ price: option.value === 'all' ? null : option.value })}
-                                                    />
-                                                    {option.label}
-                                                </label>
-                                            ))}
-                                        </fieldset>
-
-                                        {typeOptions.length > 0 && (
+                                        <div className={styles.filterBody}>
                                             <fieldset className={styles.filterGroup}>
-                                                <legend>Tipo de producto</legend>
-                                                <div className={styles.typeOptions}>
-                                                    {typeOptions.map((type) => (
-                                                        <label className={styles.choice} key={type}>
-                                                            <input
-                                                                type="checkbox"
-                                                                checked={selectedTypes.includes(type)}
-                                                                onChange={() => toggleFilter('type', type, selectedTypes)}
-                                                            />
-                                                            {type}
-                                                        </label>
-                                                    ))}
-                                                </div>
+                                                <legend>Rango de precio</legend>
+                                                {priceOptions.map((option) => (
+                                                    <label className={styles.choice} key={option.value}>
+                                                        <input
+                                                            type="radio"
+                                                            name="catalog-price"
+                                                            checked={selectedPrice.value === option.value}
+                                                            onChange={() => updateParams({ price: option.value === 'all' ? null : option.value })}
+                                                        />
+                                                        {option.label}
+                                                    </label>
+                                                ))}
                                             </fieldset>
-                                        )}
 
-                                        {sizeOptions.length > 0 && (
-                                            <fieldset className={styles.filterGroup}>
-                                                <legend>Talle</legend>
-                                                <div className={styles.sizeOptions}>
-                                                    {sizeOptions.map((size) => (
-                                                        <button
-                                                            key={size}
-                                                            type="button"
-                                                            aria-pressed={selectedSizes.includes(size)}
-                                                            className={`${styles.sizeOption} ${selectedSizes.includes(size) ? styles.sizeOptionActive : ''}`}
-                                                            onClick={() => toggleFilter('size', size, selectedSizes)}
-                                                        >
-                                                            {size}
-                                                        </button>
-                                                    ))}
-                                                </div>
-                                            </fieldset>
-                                        )}
+                                            {typeOptions.length > 0 && (
+                                                <fieldset className={styles.filterGroup}>
+                                                    <legend>Tipo de producto</legend>
+                                                    <div className={styles.typeOptions}>
+                                                        {typeOptions.map((type) => (
+                                                            <label className={styles.choice} key={type}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={selectedTypes.includes(type)}
+                                                                    onChange={() => toggleFilter('type', type, selectedTypes)}
+                                                                />
+                                                                {type}
+                                                            </label>
+                                                        ))}
+                                                    </div>
+                                                </fieldset>
+                                            )}
 
-                                        {colorOptions.length > 0 && (
-                                            <fieldset className={styles.filterGroup}>
-                                                <legend>Color</legend>
-                                                <div className={styles.typeOptions}>
-                                                    {colorOptions.map((color) => (
-                                                        <label className={styles.choice} key={color.name}>
-                                                            <input
-                                                                type="checkbox"
-                                                                checked={selectedColors.includes(color.name)}
-                                                                onChange={() => toggleFilter('color', color.name, selectedColors)}
-                                                            />
-                                                            <span className={styles.colorSwatch} style={{ backgroundColor: color.hex }} aria-hidden="true" />
-                                                            {color.name}
-                                                        </label>
-                                                    ))}
-                                                </div>
-                                            </fieldset>
-                                        )}
+                                            {sizeOptions.length > 0 && (
+                                                <fieldset className={styles.filterGroup}>
+                                                    <legend>Talle</legend>
+                                                    <div className={styles.sizeOptions}>
+                                                        {sizeOptions.map((size) => (
+                                                            <button
+                                                                key={size}
+                                                                type="button"
+                                                                aria-pressed={selectedSizes.includes(size)}
+                                                                className={`${styles.sizeOption} ${selectedSizes.includes(size) ? styles.sizeOptionActive : ''}`}
+                                                                onClick={() => toggleFilter('size', size, selectedSizes)}
+                                                            >
+                                                                {size}
+                                                            </button>
+                                                        ))}
+                                                    </div>
+                                                </fieldset>
+                                            )}
+
+                                            {colorOptions.length > 0 && (
+                                                <fieldset className={styles.filterGroup}>
+                                                    <legend>Color</legend>
+                                                    <div className={styles.typeOptions}>
+                                                        {colorOptions.map((color) => (
+                                                            <label className={styles.choice} key={color.name}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={selectedColors.includes(color.name)}
+                                                                    onChange={() => toggleFilter('color', color.name, selectedColors)}
+                                                                />
+                                                                <span className={styles.colorSwatch} style={{ backgroundColor: color.hex }} aria-hidden="true" />
+                                                                {color.name}
+                                                            </label>
+                                                        ))}
+                                                    </div>
+                                                </fieldset>
+                                            )}
+                                        </div>
+
+                                        <div className={styles.filterFooter}>
+                                            <button type="button" onClick={() => closeMenu(true)}>
+                                                Ver {filteredProducts.length} {filteredProducts.length === 1 ? 'producto' : 'productos'}
+                                            </button>
+                                        </div>
                                     </div>
+                                )}
+                            </div>
 
-                                    <div className={styles.filterFooter}>
-                                        <button type="button" onClick={() => closeMenu(true)}>
-                                            Ver {filteredProducts.length} {filteredProducts.length === 1 ? 'producto' : 'productos'}
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-
-                        <div className={styles.sortSelect} ref={sortRef} onBlur={handleMenuBlur}>
-                            <button
-                                type="button"
-                                ref={sortTriggerRef}
-                                className={`${styles.selectTrigger} ${openMenu === 'sort' ? styles.triggerOpen : ''}`}
-                                onClick={() => setOpenMenu((prev) => prev === 'sort' ? null : 'sort')}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                                        event.preventDefault();
-                                        setOpenMenu('sort');
-                                        if (openMenu === 'sort') {
-                                            sortOptionRefs.current[sortOptions.findIndex((option) => option.value === sortBy)]?.focus();
+                            <div className={styles.sortSelect} ref={sortRef} onBlur={handleMenuBlur}>
+                                <button
+                                    type="button"
+                                    ref={sortTriggerRef}
+                                    className={`${styles.selectTrigger} ${openMenu === 'sort' ? styles.triggerOpen : ''}`}
+                                    onClick={() => setOpenMenu((prev) => prev === 'sort' ? null : 'sort')}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                            event.preventDefault();
+                                            setOpenMenu('sort');
+                                            if (openMenu === 'sort') {
+                                                sortOptionRefs.current[sortOptions.findIndex((option) => option.value === sortBy)]?.focus();
+                                            }
                                         }
-                                    }
-                                }}
-                                aria-haspopup="listbox"
-                                aria-expanded={openMenu === 'sort'}
-                                aria-controls={openMenu === 'sort' ? 'catalog-sort-options' : undefined}
-                                aria-label={`Ordenar por: ${selectedSort.label}`}
-                            >
-                                <span className={styles.sortLabel}>
-                                    <span>Ordenar por:</span>
-                                    <strong>{selectedSort.label}</strong>
-                                </span>
-                                <ChevronDown
-                                    size={15}
-                                    strokeWidth={1.6}
-                                    aria-hidden="true"
-                                    className={`${styles.selectArrow} ${openMenu === 'sort' ? styles.selectArrowOpen : ''}`}
-                                />
-                            </button>
+                                    }}
+                                    aria-haspopup="listbox"
+                                    aria-expanded={openMenu === 'sort'}
+                                    aria-controls={openMenu === 'sort' ? 'catalog-sort-options' : undefined}
+                                    aria-label={`Ordenar por: ${selectedSort.label}`}
+                                >
+                                    <span className={styles.sortLabel}>
+                                        <span>Ordenar<span className={styles.sortSuffix}> por:</span></span>
+                                        <strong>{selectedSort.label}</strong>
+                                    </span>
+                                    <ChevronDown
+                                        size={15}
+                                        strokeWidth={1.6}
+                                        aria-hidden="true"
+                                        className={`${styles.selectArrow} ${openMenu === 'sort' ? styles.selectArrowOpen : ''}`}
+                                    />
+                                </button>
 
-                            {openMenu === 'sort' && (
-                                <div className={styles.sortOptions} id="catalog-sort-options" role="listbox" aria-label="Opciones de ordenamiento">
-                                    {sortOptions.map((option, index) => (
-                                        <button
-                                            key={option.value}
-                                            ref={(element) => { sortOptionRefs.current[index] = element; }}
-                                            type="button"
-                                            role="option"
-                                            tabIndex={-1}
-                                            aria-selected={sortBy === option.value}
-                                            className={`${styles.sortOption} ${sortBy === option.value ? styles.sortOptionActive : ''}`}
-                                            onKeyDown={(event) => handleSortKeys(event, index)}
-                                            onClick={() => selectSort(option.value)}
-                                        >
-                                            {option.label}
-                                            {sortBy === option.value && <Check size={14} strokeWidth={1.6} aria-hidden="true" />}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                                {openMenu === 'sort' && (
+                                    <div className={styles.sortOptions} id="catalog-sort-options" role="listbox" aria-label="Opciones de ordenamiento">
+                                        {sortOptions.map((option, index) => (
+                                            <button
+                                                key={option.value}
+                                                ref={(element) => { sortOptionRefs.current[index] = element; }}
+                                                type="button"
+                                                role="option"
+                                                tabIndex={-1}
+                                                aria-selected={sortBy === option.value}
+                                                className={`${styles.sortOption} ${sortBy === option.value ? styles.sortOptionActive : ''}`}
+                                                onKeyDown={(event) => handleSortKeys(event, index)}
+                                                onClick={() => selectSort(option.value)}
+                                            >
+                                                {option.label}
+                                                {sortBy === option.value && <Check size={14} strokeWidth={1.6} aria-hidden="true" />}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div className={styles.results}>
-                    <p role="status">
-                        {filteredProducts.length}{' '}
-                        {filteredProducts.length === 1 ? 'producto encontrado' : 'productos encontrados'}
-                    </p>
-                    {hasActiveFilters && (
-                        <button type="button" onClick={clearFilters} className={styles.clearButton}>
-                            Limpiar todo <X size={15} strokeWidth={1.6} />
-                        </button>
-                    )}
+                    <div className={styles.results}>
+                        <p role="status">
+                            {filteredProducts.length}{' '}
+                            {filteredProducts.length === 1 ? 'producto' : 'productos'}
+                            <span className={styles.statusSuffix}>
+                                {filteredProducts.length === 1 ? ' encontrado' : ' encontrados'}
+                            </span>
+                        </p>
+                        {hasActiveFilters && (
+                            <button type="button" onClick={clearFilters} className={styles.clearButton} aria-label="Limpiar todo" title="Limpiar todo">
+                                <span>Limpiar todo</span> <X size={15} strokeWidth={1.6} />
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 {activeChips.length > 0 && (
@@ -527,7 +607,7 @@ function Tienda() {
                 {filteredProducts.length > 0 ? (
                     <div className={styles.productGrid} role="region" aria-label="Resultados de búsqueda">
                         {filteredProducts.map((product) => (
-                            <ProductCard key={product.id} product={product} />
+                            <ProductCard key={product.id} product={product} showColors searchColor={color} />
                         ))}
                     </div>
                 ) : (
@@ -543,7 +623,7 @@ function Tienda() {
                         <h2 id="also-like">También te podría interesar</h2>
                         <div className={styles.productGrid}>
                             {recommendations.map((product) => (
-                                <ProductCard key={product.id} product={product} />
+                                <ProductCard key={product.id} product={product} showColors searchColor={color} />
                             ))}
                         </div>
                     </section>
