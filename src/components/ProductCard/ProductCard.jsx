@@ -17,7 +17,7 @@ import Toast from '../Toast/Toast';
 
 import styles from './ProductCard.module.css';
 
-function ProductCard({ product, showCartButton = false }) {
+function ProductCard({ product, showCartButton = false, previewBack = false }) {
     const { toggleFavorite, isFavorite } = useFavorites();
     const { cart, addToCart } = useCart();
 
@@ -106,80 +106,70 @@ function ProductCard({ product, showCartButton = false }) {
     return (
         <>
             <article className={styles.card}>
-                <div className={styles.imageContainer}>
-                    <Link
-                        to={productUrl}
-                        className={styles.imageLink}
-                        aria-label={`Ver ${product.name}`}
-                    >
+                <Link
+                    to={productUrl}
+                    className={previewBack ? styles.previewLink : styles.cardLink}
+                    aria-label={`Ver ${product.name}, ${product.category}, ${product.price}`}
+                >
+                    <div className={styles.imageContainer}>
                         <img
                             src={frontImage}
                             alt={`${product.name}, vista frontal`}
                             className={styles.frontImage}
                         />
+                        {previewBack && (
+                            <img
+                                src={backImage}
+                                alt={`${product.name}, vista posterior`}
+                                className={styles.backImage}
+                            />
+                        )}
+                    </div>
 
-                        <img
-                            src={backImage}
-                            alt={`${product.name}, vista posterior`}
-                            className={styles.backImage}
-                        />
-                    </Link>
+                    <div className={styles.productInfo}>
+                        <span className={styles.category}>{product.category}</span>
+                        <span className={styles.productName}>{product.name}</span>
+                        <span className={styles.price}>{product.price}</span>
+                    </div>
+                </Link>
 
+                <button
+                    type="button"
+                    className={`${styles.favoriteButton} ${favorite ? styles.isFavorite : ''}`}
+                    onClick={() => toggleFavorite(product)}
+                    aria-pressed={favorite}
+                    aria-label={
+                        favorite
+                            ? `Quitar ${product.name} de favoritos`
+                            : `Agregar ${product.name} a favoritos`
+                    }
+                >
+                    <Heart
+                        size={19}
+                        strokeWidth={1.6}
+                        fill={favorite ? 'currentColor' : 'none'}
+                    />
+                </button>
+
+                {showCartButton && (
                     <button
                         type="button"
-                        className={`${styles.favoriteButton} ${favorite ? styles.isFavorite : ''
-                            }`}
-                        onClick={() => toggleFavorite(product)}
-                        aria-label={
-                            favorite
-                                ? `Quitar ${product.name} de favoritos`
-                                : `Agregar ${product.name} a favoritos`
-                        }
+                        className={styles.addToCart}
+                        onClick={openModal}
                     >
-                        <Heart
-                            size={19}
-                            strokeWidth={1.6}
-                            fill={favorite ? 'currentColor' : 'none'}
-                        />
+                        {isInCart ? (
+                            <>
+                                <Check size={15} strokeWidth={1.8} />
+                                En el carrito
+                            </>
+                        ) : (
+                            <>
+                                <ShoppingBag size={15} strokeWidth={1.6} />
+                                Mover al carrito
+                            </>
+                        )}
                     </button>
-                </div>
-
-                <div className={styles.productInfo}>
-                    <span className={styles.category}>
-                        {product.category}
-                    </span>
-
-                    <Link
-                        to={productUrl}
-                        className={styles.productName}
-                    >
-                        {product.name}
-                    </Link>
-
-                    <span className={styles.price}>
-                        {product.price}
-                    </span>
-
-                    {showCartButton && (
-                        <button
-                            type="button"
-                            className={styles.addToCart}
-                            onClick={openModal}
-                        >
-                            {isInCart ? (
-                                <>
-                                    <Check size={15} strokeWidth={1.8} />
-                                    En el carrito
-                                </>
-                            ) : (
-                                <>
-                                    <ShoppingBag size={15} strokeWidth={1.6} />
-                                    Mover al carrito
-                                </>
-                            )}
-                        </button>
-                    )}
-                </div>
+                )}
             </article>
 
             {modalOpen && (

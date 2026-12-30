@@ -46,7 +46,7 @@
     line-height: 1.6;
 }
 
-/* CATÃƒÂLOGO Y CATEGORÃƒÂAS */
+/* CATÃƒÆ’Ã‚ÂLOGO Y CATEGORÃƒÆ’Ã‚ÂAS */
 
 .container {
     padding: 35px 6% 100px;
@@ -155,7 +155,7 @@
     color: #89857C;
 }
 
-/* Evita que el navegador duplique el botÃƒÂ³n personalizado de limpiar. */
+/* Evita que el navegador duplique el botÃƒÆ’Ã‚Â³n personalizado de limpiar. */
 .search input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
@@ -562,11 +562,11 @@
     flex-shrink: 0;
 }
 
-/* PRODUCTOS Y ESTADO VACÃƒÂO */
+/* PRODUCTOS Y ESTADO VACÃƒÆ’Ã‚ÂO */
 
 .productGrid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 42px 20px;
 }
 
@@ -651,6 +651,34 @@
 
 /* RESPONSIVE */
 
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1720px;
+        padding-inline: min(2.5vw, 43px);
+    }
+
+    .productGrid {
+        column-gap: 12px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .productGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Evitar una recomendaciÃ³n sola en la Ãºltima fila. */
+    .recommendations .productGrid > :nth-child(n + 5) {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+    .recommendations .productGrid > :nth-child(4) {
+        display: none;
+    }
+}
+
 @media (max-width: 1050px) {
     .productGrid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -696,7 +724,7 @@
     }
 
     .search input {
-        /* Evita el zoom automÃƒÂ¡tico de Safari al enfocar el campo. */
+        /* Evita el zoom automÃƒÆ’Ã‚Â¡tico de Safari al enfocar el campo. */
         font-size: 16px;
     }
 

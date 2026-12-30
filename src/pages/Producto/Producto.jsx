@@ -196,7 +196,7 @@ function ProductDetails({ product, initialColor, storeUrl }) {
                                         setSelectedImage(index);
                                     }}
                                 >
-                                    {images.map((image, index) => (
+                                    {images.map((image) => (
                                         <div
                                             key={image.label}
                                             className={styles.mobileSlide}
@@ -417,6 +417,7 @@ function ProductDetails({ product, initialColor, storeUrl }) {
                                     <ProductCard
                                         key={relatedProduct.id}
                                         product={relatedProduct}
+                                        previewBack
                                     />
                                 ))}
                             </div>
@@ -432,5 +433,3 @@ function ProductDetails({ product, initialColor, storeUrl }) {
         </>
     );
 }
-
-export default Producto;

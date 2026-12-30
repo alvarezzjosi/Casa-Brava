@@ -228,7 +228,7 @@ function Tienda() {
         () => searchCatalog(eligible, searchTerm),
         [eligible, searchTerm]
     );
-    const recommendations = query ? recommendProducts(eligible, matches, 4) : [];
+    const recommendations = query ? recommendProducts(eligible, matches, 5) : [];
 
     const filteredProducts = useMemo(() => {
         const result = [...matches];
