@@ -46,7 +46,7 @@
     line-height: 1.6;
 }
 
-/* CATÃLOGO Y CATEGORÃAS */
+/* CATÃƒÂLOGO Y CATEGORÃƒÂAS */
 
 .container {
     padding: 35px 6% 100px;
@@ -155,7 +155,7 @@
     color: #89857C;
 }
 
-/* Evita que el navegador duplique el botÃ³n personalizado de limpiar. */
+/* Evita que el navegador duplique el botÃƒÂ³n personalizado de limpiar. */
 .search input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
@@ -562,12 +562,31 @@
     flex-shrink: 0;
 }
 
-/* PRODUCTOS Y ESTADO VACÃO */
+/* PRODUCTOS Y ESTADO VACÃƒÂO */
 
 .productGrid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 42px 20px;
+}
+
+.recommendations {
+    margin-top: clamp(36px, 5vw, 68px);
+    border-top: 1px solid var(--color-sand);
+    padding-top: clamp(22px, 3vw, 34px);
+}
+
+.recommendations h2 {
+    margin: 0 0 20px;
+    font: 400 20px/1.4 var(--font-heading);
+    color: #46433e;
+}
+
+@media (max-width: 700px) {
+    .recommendations h2 {
+        font-size: 16px;
+        margin-bottom: 14px;
+    }
 }
 
 .empty {
@@ -677,7 +696,7 @@
     }
 
     .search input {
-        /* Evita el zoom automÃ¡tico de Safari al enfocar el campo. */
+        /* Evita el zoom automÃƒÂ¡tico de Safari al enfocar el campo. */
         font-size: 16px;
     }
 

@@ -5,10 +5,8 @@ import { ArrowRight, ArrowUpRight, Heart, Search, X } from 'lucide-react';
 import { useFavorites } from '../../context/FavoritesContext';
 import products from '../../data/products';
 import logo from '../../assets/casa-brava-header.svg';
+import { normalize, normalizeQuery, recommendProducts, searchCatalog } from '../../data/catalogSearch';
 import styles from './Navbar.module.css';
-
-const normalize = (value) => String(value).normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
 
 const ranked = [...products].sort((a, b) => (b.sales || 0) - (a.sales || 0));
 const bestSellers = ranked.slice(0, 6);
@@ -29,7 +27,7 @@ const variants = ranked.flatMap((p) => p.colors.map((color) => ({
 })));
 
 function suggest(term) {
-  const query = normalize(term);
+  const query = normalizeQuery(term);
   if (!query) return [];
   const words = query.split(' ');
   const startsWithWords = (parts) =>
@@ -49,44 +47,6 @@ function suggest(term) {
     }
   }
   return [...new Set(options)].slice(0, 4);
-}
-
-// Usamos los mismos parámetros que Tienda y useCatalogVariant.
-// "Gorra negra" se convierte en q=gorra&color=Negro.
-function findProducts(term) {
-  const params = new URLSearchParams();
-  const words = term.trim().split(/\s+/).filter(Boolean);
-  const normalized = words.map(normalize);
-  let color;
-  for (const name of colors) {
-    const parts = normalize(name).split(' ');
-    const index = normalized.findIndex((_, i) => parts.every((part, j) => {
-      const word = normalized[i + j];
-      if (part === 'negro') return /^negr[oa]s?$/.test(word);
-      if (part === 'blanco') return /^blanc[oa]s?$/.test(word);
-      return word === part || word === part + 's';
-    }));
-    if (index < 0) continue;
-    color = name;
-    words.splice(index, parts.length);
-    break;
-  }
-
-  if (words.length) params.set('q', words.join(' '));
-  if (color) params.set('color', color);
-  const terms = words.map(normalize);
-  const matches = products.filter((p) => {
-    if (color && !p.colors.some((c) => c.name === color)) return false;
-    const text = normalize([
-      p.name, p.category, p.type, p.description, ...p.colors.map((c) => c.name), ...p.sizes,
-    ].join(' '));
-    return terms.every((word) => text.includes(word));
-  });
-
-  // Primero los nombres coincidentes, después las descripciones.
-  const score = (p) => terms.filter((word) => normalize(p.name).includes(word)).length;
-  matches.sort((a, b) => score(b) - score(a));
-  return { matches, color, search: params.size ? '?' + params.toString() : '' };
 }
 
 // ScrollToTop solo reacciona a cambios de ruta. Al buscar desde la
@@ -131,7 +91,9 @@ function Shelf({ title, items, to, more, search = '', color }) {
     <section className={styles.shelf} aria-label={title}>
       <div className={styles.shelfHeading}>
         <h2>{title}</h2>
-        <Link to={to} onClick={scrollToResults}>{more} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        {to && (
+          <Link to={to} onClick={scrollToResults}>{more} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        )}
       </div>
       <div ref={grid} className={styles.searchGrid}>
         {items.map((product) => {
@@ -169,7 +131,8 @@ function SearchPanel({ onClose }) {
   const content = useRef(null);
   const navigate = useNavigate();
   const query = term.replace(' · ', ' ');
-  const { matches, color, search } = findProducts(query);
+  const { matches, color, search, query: text } = searchCatalog(products, query);
+  const recommendations = text ? recommendProducts(products, matches, 6) : [];
   const choices = suggest(query);
   const showPopular = !search || (!matches.length && !choices.length);
   const shortcuts = useRef(null);
@@ -274,8 +237,12 @@ function SearchPanel({ onClose }) {
             <Shelf title="Accesorios" items={accessories} to="/tienda?category=Accesorios" more="Ver todos" />
           </>
         ) : count ? (
-          <Shelf title={countText} items={matches} color={color} search={search}
-            to={'/tienda' + search} more="Ver en tienda" />
+          <>
+            <Shelf key="matches" title={countText} items={matches} color={color} search={search}
+              to={'/tienda' + search} more="Ver en tienda" />
+            <Shelf key="related" title="También te podría interesar" items={recommendations}
+              color={color} search={search} />
+          </>
         ) : (
           <div className={styles.emptySearch}>
             <h2>Sin resultados para «{term.trim()}»</h2>

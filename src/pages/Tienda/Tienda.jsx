@@ -5,6 +5,7 @@ import { Check, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import PromotionalCarousel from '../../components/PromotionalCarousel/PromotionalCarousel';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import products from '../../data/products';
+import { recommendProducts, searchCatalog } from '../../data/catalogSearch';
 import styles from './Tienda.module.css';
 
 const categories = ['Todos', 'Hombre', 'Mujer', 'Accesorios'];
@@ -28,12 +29,6 @@ const priceOptions = [
 
 const unique = (values) => [...new Set(values.filter(Boolean))];
 const compareNames = (a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' });
-const normalize = (value = '') => String(value)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-
 const getPrice = (product) => typeof product.price === 'number'
     ? product.price
     : Number(String(product.price).replace(/\D/g, ''));
@@ -56,33 +51,6 @@ const sizeOptions = unique(
 });
 
 const filterKeys = ['price', 'type', 'size', 'color'];
-
-function getSearchText(product) {
-    return normalize([
-        product.name,
-        product.category,
-        product.type,
-        product.description,
-        ...(product.colors || []).map((color) => color.name),
-        ...(product.sizes || []),
-    ].filter(Boolean).join(' '));
-}
-
-function getRelevance(product, query) {
-    if (!query) return 0;
-
-    const name = normalize(product.name);
-    const type = normalize(product.type);
-    const category = normalize(product.category);
-    const text = getSearchText(product);
-
-    return (name === query ? 100 : 0)
-        + (name.includes(query) ? 25 : 0)
-        + (type.includes(query) ? 15 : 0)
-        + (category.includes(query) ? 10 : 0)
-        + (text.includes(query) ? 5 : 0)
-        + query.split(/\s+/).filter((word) => name.includes(word)).length;
-}
 
 function Tienda() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -234,18 +202,14 @@ function Tienda() {
         }
     }
 
-    const filteredProducts = useMemo(() => {
-        const query = normalize(searchTerm);
-        const words = query ? query.split(/\s+/) : [];
+    const eligible = useMemo(() => {
         const types = searchParams.getAll('type').filter((value) => typeOptions.includes(value));
         const sizes = searchParams.getAll('size').filter((value) => sizeOptions.includes(value));
         const colors = searchParams.getAll('color').filter((value) =>
             colorOptions.some((color) => color.name === value)
         );
 
-        const result = products.filter((product) => {
-            const text = getSearchText(product);
-            if (words.some((word) => !text.includes(word))) return false;
+        return products.filter((product) => {
             if (activeCategory !== 'Todos' && product.category !== activeCategory) return false;
             if (types.length && !types.includes(product.type)) return false;
             if (sizes.length && !(product.sizes || []).some((size) => sizes.includes(String(size)))) return false;
@@ -258,7 +222,16 @@ function Tienda() {
 
             return true;
         });
+    }, [searchParams, activeCategory, selectedPrice]);
 
+    const { matches, query } = useMemo(
+        () => searchCatalog(eligible, searchTerm),
+        [eligible, searchTerm]
+    );
+    const recommendations = query ? recommendProducts(eligible, matches, 4) : [];
+
+    const filteredProducts = useMemo(() => {
+        const result = [...matches];
         switch (sortBy) {
             case 'sales':
                 return result.sort((a, b) => (Number(b.sales) || 0) - (Number(a.sales) || 0));
@@ -271,11 +244,9 @@ function Tienda() {
             case 'name-desc':
                 return result.sort((a, b) => compareNames(b.name, a.name));
             default:
-                return query
-                    ? result.sort((a, b) => getRelevance(b, query) - getRelevance(a, query))
-                    : result;
+                return result;
         }
-    }, [searchTerm, searchParams, activeCategory, selectedPrice, sortBy]);
+    }, [matches, sortBy]);
 
     const activeFilterCount = Number(selectedPrice.value !== 'all')
         + selectedTypes.length + selectedSizes.length + selectedColors.length;
@@ -554,7 +525,7 @@ function Tienda() {
                 )}
 
                 {filteredProducts.length > 0 ? (
-                    <div className={styles.productGrid}>
+                    <div className={styles.productGrid} role="region" aria-label="Resultados de búsqueda">
                         {filteredProducts.map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}
@@ -566,6 +537,16 @@ function Tienda() {
                         <p>Probá con otra búsqueda o modificá los filtros.</p>
                         <button type="button" onClick={clearFilters}>Ver todos los productos</button>
                     </div>
+                )}
+                {recommendations.length > 0 && (
+                    <section className={styles.recommendations} aria-labelledby="also-like">
+                        <h2 id="also-like">También te podría interesar</h2>
+                        <div className={styles.productGrid}>
+                            {recommendations.map((product) => (
+                                <ProductCard key={product.id} product={product} />
+                            ))}
+                        </div>
+                    </section>
                 )}
             </section>
         </main>

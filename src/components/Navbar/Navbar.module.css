@@ -650,3 +650,16 @@ body:has(.searchDialog[open]) {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.shelfHeading {
+  padding-inline: clamp(12px, 1.3vw, 26px);
+  min-height: 72px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .shelfHeading {
+    padding-inline: 12px;
+    min-height: 56px;
+  }
+}
