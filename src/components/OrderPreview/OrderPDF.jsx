@@ -73,6 +73,9 @@ import gorraBeigeImagen from '../../assets/pdf/productos/gorra-clasica-beige-fre
 import gorraNegraImagen from '../../assets/pdf/productos/gorra-clasica-negra-frente.jpg';
 import gorraVerdeMilitarImagen from '../../assets/pdf/productos/gorra-clasica-verde-militar-frente.jpg';
 
+import panueloTierraImagen from '../../assets/pdf/productos/panuelo-estampado-tierra-frente.jpg';
+import panueloOlivaImagen from '../../assets/pdf/productos/panuelo-estampado-oliva-frente.jpg';
+
 
 const productImages = {
     'remera-oversized': remeraImagen,
@@ -161,6 +164,11 @@ const productImages = {
         Beige: gorraBeigeImagen,
         Negro: gorraNegraImagen,
         'Verde militar': gorraVerdeMilitarImagen,
+    },
+
+    'panuelo-estampado': {
+        Tierra: panueloTierraImagen,
+        Oliva: panueloOlivaImagen,
     },
 };
 

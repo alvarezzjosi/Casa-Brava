@@ -151,6 +151,12 @@ import gorraNegraAtras from '../assets/productos/gorra-clasica-negra-atras.webp'
 import gorraVerdeMilitarFrente from '../assets/productos/gorra-clasica-verde-militar-frente.webp';
 import gorraVerdeMilitarAtras from '../assets/productos/gorra-clasica-verde-militar-atras.webp';
 
+import panueloTierraFrente from '../assets/productos/panuelo-estampado-tierra-frente.webp';
+import panueloTierraAtras from '../assets/productos/panuelo-estampado-tierra-atras.webp';
+
+import panueloOlivaFrente from '../assets/productos/panuelo-estampado-oliva-frente.webp';
+import panueloOlivaAtras from '../assets/productos/panuelo-estampado-oliva-atras.webp';
+
 const products = [
     {
         id: 'remera-oversized',
@@ -731,6 +737,33 @@ const products = [
 
         frontImage: cargoNegroFrente,
         backImage: cargoNegroAtras,
+    },
+    {
+        id: 'panuelo-estampado',
+        name: 'Pañuelo estampado',
+        category: 'Accesorios',
+        type: 'Pañuelos',
+        sales: 7,
+        price: 'Gs. 79.000',
+        description:
+            'Pañuelo cuadrado con estampado de líneas concéntricas y borde en contraste. Podés llevarlo al cuello, en el pelo o atado a tu bolso.',
+        colors: [
+            {
+                name: 'Tierra',
+                hex: '#B48F69',
+                frontImage: panueloTierraFrente,
+                backImage: panueloTierraAtras,
+            },
+            {
+                name: 'Oliva',
+                hex: '#777B63',
+                frontImage: panueloOlivaFrente,
+                backImage: panueloOlivaAtras,
+            },
+        ],
+        sizes: [],
+        frontImage: panueloTierraFrente,
+        backImage: panueloTierraAtras,
     },
     {
         id: 'top-halter',
