@@ -12,6 +12,7 @@ import {
 
 import { useFavorites } from '../../context/FavoritesContext';
 import { useCart } from '../../context/CartContext';
+import useCatalogVariant from '../../hooks/useCatalogVariant';
 import Toast from '../Toast/Toast';
 
 import styles from './ProductCard.module.css';
@@ -27,11 +28,16 @@ function ProductCard({ product, showCartButton = false }) {
     const [error, setError] = useState('');
     const [toastVisible, setToastVisible] = useState(false);
 
+    const { catalogSearch, variant } = useCatalogVariant(product);
+    const productUrl = `/producto/${product.id}${catalogSearch}`;
+    const frontImage = variant?.frontImage || product.frontImage;
+    const backImage = variant?.backImage || variant?.frontImage || product.backImage || frontImage;
+
     const favorite = isFavorite(product.id);
     const isInCart = cart.some((item) => item.id === product.id);
 
     function openModal() {
-        setSelectedColor(product.colors?.[0] || null);
+        setSelectedColor(variant || product.colors?.[0] || null);
         setSelectedSize('');
         setQuantity(1);
         setError('');
@@ -102,18 +108,18 @@ function ProductCard({ product, showCartButton = false }) {
             <article className={styles.card}>
                 <div className={styles.imageContainer}>
                     <Link
-                        to={`/producto/${product.id}`}
+                        to={productUrl}
                         className={styles.imageLink}
                         aria-label={`Ver ${product.name}`}
                     >
                         <img
-                            src={product.frontImage}
+                            src={frontImage}
                             alt={`${product.name}, vista frontal`}
                             className={styles.frontImage}
                         />
 
                         <img
-                            src={product.backImage}
+                            src={backImage}
                             alt={`${product.name}, vista posterior`}
                             className={styles.backImage}
                         />
@@ -144,7 +150,7 @@ function ProductCard({ product, showCartButton = false }) {
                     </span>
 
                     <Link
-                        to={`/producto/${product.id}`}
+                        to={productUrl}
                         className={styles.productName}
                     >
                         {product.name}

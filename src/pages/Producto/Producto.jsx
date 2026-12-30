@@ -7,6 +7,7 @@ import products from '../../data/products';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useCart } from '../../context/CartContext';
+import useCatalogVariant from '../../hooks/useCatalogVariant';
 
 import styles from './Producto.module.css';
 import Toast from '../../components/Toast/Toast';
@@ -16,11 +17,40 @@ function Producto() {
     const { id } = useParams();
 
     const product = products.find((item) => item.id === id);
+    const { catalogSearch, variant } = useCatalogVariant(product);
+    const storeUrl = `/tienda${catalogSearch}`;
+
+    if (!product) {
+        return (
+            <main className={styles.notFound}>
+                <h1>Producto no encontrado</h1>
+                <p>Este producto no está disponible.</p>
+                <Link to={storeUrl} className={styles.backLink}>
+                    <ArrowLeft size={16} />
+                    Volver a la tienda
+                </Link>
+            </main>
+        );
+    }
+
+    const initialColor = variant || product.colors?.[0] || null;
+
+    return (
+        <ProductDetails
+            key={`${id}:${initialColor?.name || ''}`}
+            product={product}
+            initialColor={initialColor}
+            storeUrl={storeUrl}
+        />
+    );
+}
+
+function ProductDetails({ product, initialColor, storeUrl }) {
     const relatedProducts = products
         .filter(
             (item) =>
-                item.category === product?.category &&
-                item.id !== product?.id
+                item.category === product.category &&
+                item.id !== product.id
         )
         .slice(0, 4);
 
@@ -29,7 +59,7 @@ function Producto() {
 
     const [selectedImage, setSelectedImage] = useState(0);
     const [selectedSize, setSelectedSize] = useState('');
-    const [selectedColor, setSelectedColor] = useState(null);
+    const [selectedColor, setSelectedColor] = useState(initialColor);
     const [quantity, setQuantity] = useState(1);
     const [error, setError] = useState('');
     const [added, setAdded] = useState(false);
@@ -49,38 +79,13 @@ function Producto() {
         return () => clearTimeout(timeout);
     }, [added]);
 
-    useEffect(() => {
-        setSelectedImage(0);
-        setSelectedSize('');
-        setSelectedColor(product?.colors?.[0] || null);
-        setQuantity(1);
-        setError('');
-        setAdded(false);
-    }, [id]);
-
-    if (!product) {
-        return (
-            <>
-                <main className={styles.notFound}>
-                    <h1>Producto no encontrado</h1>
-                    <p>Este producto no está disponible.</p>
-                    <Link to="/tienda" className={styles.backLink}>
-                        <ArrowLeft size={16} />
-                        Volver a la tienda
-                    </Link>
-                </main>
-                <Footer />
-            </>
-        );
-    }
-
     const favorite = isFavorite(product.id);
 
     const currentFrontImage =
         selectedColor?.frontImage || product.frontImage;
 
     const currentBackImage =
-        selectedColor?.backImage || product.backImage;
+        selectedColor?.backImage || selectedColor?.frontImage || product.backImage || currentFrontImage;
 
     const images = [
         {
@@ -142,7 +147,7 @@ function Producto() {
         <>
             <main className={styles.productPage}>
                 <div className={styles.container}>
-                    <Link to="/tienda" className={styles.backLink}>
+                    <Link to={storeUrl} className={styles.backLink}>
                         <ArrowLeft size={16} strokeWidth={1.6} />
                         Volver a la tienda
                     </Link>
