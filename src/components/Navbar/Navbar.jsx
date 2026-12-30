@@ -1,14 +1,13 @@
-
 import { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import {
-  Search,
   Heart,
   ShoppingBag,
   Menu,
   X,
 } from 'lucide-react';
 
+import SearchMenu from './SearchMenu';
 import styles from './Navbar.module.css';
 import logo from '../../assets/casa-brava-header.svg';
 import CartDrawer from '../CartDrawer/CartDrawer';
@@ -16,9 +15,6 @@ import { useCart } from '../../context/CartContext';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  const headerRef = useRef(null);
   const menuRef = useRef(null);
   const menuButtonRef = useRef(null);
 
@@ -54,26 +50,6 @@ function Navbar() {
     };
   }, [location.pathname]);
 
-
-  useEffect(() => {
-    if (!searchOpen) return;
-
-    function handleOutsideClick(event) {
-      if (
-        headerRef.current &&
-        !headerRef.current.contains(event.target)
-      ) {
-        setSearchOpen(false);
-      }
-    }
-
-    document.addEventListener('pointerdown', handleOutsideClick);
-
-    return () => {
-      document.removeEventListener('pointerdown', handleOutsideClick);
-    };
-  }, [searchOpen]);
-
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -104,40 +80,18 @@ function Navbar() {
     };
   }, [menuOpen]);
 
-
-  const navigate = useNavigate();
-
-  function handleSearch(event) {
-    event.preventDefault();
-
-    const query = searchTerm.trim();
-
-    if (query) {
-      navigate(`/tienda?q=${encodeURIComponent(query)}`);
-      setSearchOpen(false);
-      setSearchTerm('');
-    }
-  }
-
   function closeMenu() {
     setMenuOpen(false);
   }
 
   function toggleMenu() {
     setMenuOpen((prev) => !prev);
-    setSearchOpen(false);
-  }
-
-  function toggleSearch() {
-    setSearchOpen((prev) => !prev);
-    setMenuOpen(false);
   }
 
   return (
     <>
       <header
-        ref={headerRef}
-        className={`${styles.header} ${isHome && !scrolled && !searchOpen && !menuOpen
+        className={`${styles.header} ${isHome && !scrolled && !menuOpen
           ? styles.headerTransparent
           : ''
           }`}
@@ -174,13 +128,7 @@ function Navbar() {
 
           {/* Acciones */}
           <div className={styles.actions}>
-            <button
-              aria-label="Buscar productos"
-              onClick={toggleSearch}
-              aria-expanded={searchOpen}
-            >
-              <Search />
-            </button>
+            <SearchMenu key={location.key} onOpen={closeMenu} />
 
             <Link
               to="/favoritos"
@@ -195,7 +143,6 @@ function Navbar() {
               className={styles.cartAction}
               onClick={() => {
                 openCart();
-                setSearchOpen(false);
                 setMenuOpen(false);
               }}
               aria-label={`Abrir carrito. ${cartCount} productos`}
@@ -211,29 +158,6 @@ function Navbar() {
             </button>
           </div>
         </nav>
-
-        {/* Buscador desplegable */}
-        <div
-          className={`${styles.searchBar} ${searchOpen ? styles.searchBarOpen : ''
-            }`}
-          aria-hidden={!searchOpen}
-        >
-          <form onSubmit={handleSearch}>
-            <Search />
-
-            <input
-              type="search"
-              placeholder="¿Qué estás buscando?"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-              tabIndex={searchOpen ? 0 : -1}
-            />
-
-            <button type="submit" aria-label="Buscar">
-              Buscar
-            </button>
-          </form>
-        </div>
 
         {/* Menú móvil */}
         <div

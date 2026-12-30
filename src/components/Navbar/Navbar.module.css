@@ -46,7 +46,7 @@
   color: white;
 }
 
-/* Logo blanco sobre la fotografía */
+/* Logo blanco sobre la fotografÃ­a */
 
 .headerTransparent .logo img {
   filter: brightness(0) invert(1);
@@ -148,7 +148,7 @@
   justify-content: center;
 }
 
-/* BOTÓN HAMBURGUESA */
+/* BOTÃ“N HAMBURGUESA */
 
 .menuButton {
   display: none;
@@ -169,74 +169,7 @@
   stroke-width: 1.5;
 }
 
-/* BUSCADOR */
-
-.searchBar {
-  position: absolute;
-  top: 100%;
-  left: 0;
-
-  width: 100%;
-  padding: 20px 6%;
-
-  background-color: var(--color-stone);
-  border-top: 1px solid var(--color-sand);
-  box-shadow: 0 12px 24px rgba(36, 35, 33, 0.06);
-
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-10px);
-  pointer-events: none;
-
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    visibility 0.25s ease;
-}
-
-.searchBarOpen {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.searchBar form {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.searchBar form>svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 1.5;
-}
-
-.searchBar input {
-  flex: 1;
-  min-width: 0;
-
-  padding: 10px 0;
-  border: none;
-  outline: none;
-  background: transparent;
-
-  color: var(--color-black);
-  font-size: 15px;
-}
-
-.searchBar button {
-  border: none;
-  background: none;
-
-  color: var(--color-black);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* MENÚ MÓVIL */
+/* MENÃš MÃ“VIL */
 
 .mobileMenu {
   position: absolute;
@@ -320,7 +253,7 @@
     line-height: 1;
 }
 
-/* TABLETS Y MÓVILES */
+/* TABLETS Y MÃ“VILES */
 
 @media (max-width: 950px) {
   .navbar {
@@ -343,13 +276,13 @@
     gap: 18px;
   }
 
-  /* Favoritos pasa al menú */
+  /* Favoritos pasa al menÃº */
   .actions .favoriteAction {
     display: none;
   }
 }
 
-/* MÓVILES PEQUEÑOS */
+/* MÃ“VILES PEQUEÃ‘OS */
 
 @media (max-width: 480px) {
   .navbar {
@@ -374,10 +307,6 @@
     width: 20px;
     height: 20px;
   }
-
-  .searchBar {
-    padding: 16px 5%;
-  }
 }
 
 /* ACCESIBILIDAD */
@@ -387,8 +316,337 @@
   .links a,
   .actions button,
   .actions a,
-  .searchBar,
   .mobileMenu {
     transition: none;
   }
+}
+/* Buscador de catÃ¡logo */
+html:has(.searchDialog[open]),
+body:has(.searchDialog[open]) {
+  overflow: hidden;
+}
+
+.searchDialog {
+  --gutter: clamp(24px, 4vw, 88px);
+  position: fixed;
+  inset: var(--visible-top, 0px) 0 auto;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: var(--visible-height, 100dvh);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fcfbf8;
+  color: var(--color-black);
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+.searchDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.searchDialog::backdrop {
+  background: var(--color-stone);
+}
+
+.searchDialog button {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.searchDialog svg { stroke-width: 1.5; flex-shrink: 0; }
+.searchDialog :is(button, a):focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: -2px;
+}
+
+.searchHead {
+  flex: none;
+  padding: env(safe-area-inset-top) var(--gutter) 16px;
+}
+
+.brandRow {
+  display: grid;
+  position: relative;
+  place-items: center;
+  height: clamp(78px, 6.5vw, 100px);
+}
+
+.brandRow img { width: clamp(184px, 14vw, 216px); }
+.brandRow button { position: absolute; right: -12px; }
+.brandRow button svg { width: 23px; height: 23px; }
+
+.searchField {
+  display: flex;
+  align-items: center;
+  width: min(100%, max(670px, 65vw), 1190px);
+  height: 54px;
+  margin: 0 auto;
+  padding: 0 7px 0 21px;
+  border: 1px solid #b9b4aa;
+  border-radius: 32px;
+  background: #fffefa;
+}
+
+.searchField:focus-within { border-color: #77756b; }
+.searchField input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  margin-left: 13px;
+  background: transparent;
+  font-size: 16px;
+  color: inherit;
+  outline: 0;
+  border: 0;
+}
+
+.searchField input::placeholder { color: #76736b; }
+.searchField button[type="button"] { color: #716e65; }
+.searchContent {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0 calc(40px + env(safe-area-inset-bottom));
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.suggestions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.1vw, 36px);
+  padding: 0 var(--gutter);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.suggestions span {
+  color: #6e705d;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+}
+
+.suggestions button {
+  font-size: 14px;
+  flex-shrink: 0;
+  text-underline-offset: 5px;
+}
+
+.shelf + .shelf { margin-top: 28px; }
+.shelfHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--gutter) 12px;
+}
+
+.shelfHeading h2 {
+  font: 400 20px/1.4 Lora;
+  color: #46433e;
+}
+
+.emptySearch h2 {
+  font: 400 clamp(23px, 1.8vw, 32px)/1.25 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.shelfHeading a,
+.emptySearch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 44px;
+  text-underline-offset: 5px;
+}
+
+.searchGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 28px 2px;
+}
+.searchCard { position: relative; }
+.searchCard a { display: block; height: 100%; }
+.photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-stone);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.caption {
+  display: grid;
+  gap: 5px;
+  padding: 15px clamp(12px, 1.3vw, 26px) 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.caption span:last-child {
+  font-size: 13px;
+  color: #68655d;
+  font-weight: 400;
+}
+
+.save {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  border-radius: 50%;
+}
+
+.save[aria-pressed="true"] { color: #636849; }
+.emptySearch {
+  max-width: 660px;
+  margin: 9vh auto 0;
+  text-align: center;
+  padding: 0 var(--gutter);
+  overflow-wrap: anywhere;
+}
+
+.emptySearch p { margin: 12px 0; font-size: 15px; color: #656259; }
+.emptySearch a { text-decoration: underline; }
+
+@media (hover: hover) and (pointer: fine) {
+  .searchCard a:hover img { transform: scale(1.045); }
+  .searchDialog button:hover { color: #61664c; }
+  .suggestions button:hover, .shelfHeading a:hover { text-decoration: underline; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .searchDialog[open] { animation: searchIn 220ms ease-out; }
+  .photo img { transition: transform 450ms ease; }
+}
+
+@keyframes searchIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1099px) {
+  .searchGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .searchDialog { --gutter: 5vw; }
+  .brandRow { height: 64px; }
+  .brandRow img { width: 150px; }
+  .brandRow button svg { width: 20px; }
+  .searchHead { padding-bottom: 9px; }
+  .searchField { height: 48px; padding: 0 2px 0 15px; }
+  .searchField input { margin-left: 9px; }
+  .suggestions { gap: 0 16px; flex-wrap: wrap; }
+  .suggestions button { font-size: 13px; }
+  .suggestions span { font-size: 10px; }
+  .shelfHeading { padding-block: 6px; }
+  .shelfHeading h2 { font-size: 16px; }
+  .shelfHeading a { font-size: 12px; gap: 4px; }
+  .searchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 2px; }
+  .caption { padding: 10px 12px 0; font-size: 13px; gap: 4px; }
+  .caption span:last-child { font-size: 12px; }
+  .save { top: 0; right: 0; }
+  .shelf + .shelf { margin-top: 24px; }
+  .emptySearch { margin-top: 5vh; }
+}
+
+@media (max-width: 490px) {
+  .suggestions { justify-content: space-between; gap: 0 8px; }
+  .suggestions span { display: none; }
+  .suggestions button { font-size: clamp(12px, 3.4vw, 14px); }
+}
+
+@media (max-height: 480px) {
+  .brandRow { height: 46px; }
+  .brandRow img { width: 120px; }
+  .searchHead { padding-bottom: 5px; }
+  .searchField { height: 46px; }
+}
+
+/* Autocompletado del catÃ¡logo */
+.completions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.completions > span {
+  margin-left: auto;
+  margin-right: 10px;
+  color: #6e705d;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+}
+.completions button {
+  flex: none;
+  position: relative;
+  gap: 9px;
+  padding: 0 15px;
+  font-size: 13px;
+  border-radius: 24px;
+  isolation: isolate;
+}
+.completions button:last-child { margin-right: auto; }
+.completions button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4px 0;
+  content: '';
+  background: var(--color-stone);
+  border-radius: inherit;
+}
+.completions button svg { color: #64684f; }
+.completions button:is(:hover, :focus-visible)::before { background: #e9e6dc; }
+
+@media (max-width: 700px) {
+  .completions { gap: 7px; }
+  .completions > span { display: none; }
+  .completions button { padding: 0 13px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .searchCard[data-reveal="pending"]:not(:focus-within) { opacity: 0; }
+  .searchCard[data-reveal="visible"] {
+    animation: cardIn 380ms cubic-bezier(.22, .7, .3, 1) var(--delay, 0ms) backwards;
+  }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
