@@ -637,15 +637,3 @@ body:has(.searchDialog[open]) {
   .completions > span { display: none; }
   .completions button { padding: 0 13px; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .searchCard[data-reveal="pending"]:not(:focus-within) { opacity: 0; }
-  .searchCard[data-reveal="visible"] {
-    animation: cardIn 380ms cubic-bezier(.22, .7, .3, 1) var(--delay, 0ms) backwards;
-  }
-}
-
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}

@@ -1,12 +1,7 @@
 
 import { Link } from "react-router";
-import { Phone, Mail } from "lucide-react";
-import {
-    SiInstagram,
-    SiTiktok,
-    SiFacebook,
-    SiWhatsapp,
-} from "@icons-pack/react-simple-icons";
+import { SiWhatsapp } from '@icons-pack/react-simple-icons';
+import { directContacts, socialLinks, whatsappUrl } from '../../data/contact';
 
 import styles from "./Footer.module.css";
 import logo from "../../assets/casa-brava-complete.svg";
@@ -52,39 +47,28 @@ function Footer() {
                         <div className={styles.column}>
                             <h3>SEGUINOS</h3>
 
-                            <a href="#" className={styles.socialLink}>
-                                <SiInstagram size={17} />
-                                Instagram
-                            </a>
-
-                            <a href="#" className={styles.socialLink}>
-                                <SiTiktok size={17} />
-                                TikTok
-                            </a>
-
-                            <a href="#" className={styles.socialLink}>
-                                <SiFacebook size={17} />
-                                Facebook
-                            </a>
+                            {socialLinks.map(({ title, href, icon: Icon }) => (
+                                <a key={title} href={href} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+                                    <Icon size={17} />
+                                    {title}
+                                </a>
+                            ))}
                         </div>
 
                         <div className={styles.column}>
                             <h3>CONTACTO</h3>
 
-                            <a href="#" className={styles.socialLink}>
+                            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
                                 <SiWhatsapp size={17} />
                                 Escribinos
                             </a>
 
-                            <a href="#" className={styles.socialLink}>
-                                <Phone size={17} />
-                                Llamanos
-                            </a>
-
-                            <a href="#" className={styles.socialLink}>
-                                <Mail size={17} />
-                                Contactanos
-                            </a>
+                            {directContacts.map(({ title, href, icon: Icon, action }) => (
+                                <a key={title} href={href} className={styles.socialLink}>
+                                    <Icon size={17} />
+                                    {action}
+                                </a>
+                            ))}
                         </div>
 
 

@@ -5,7 +5,7 @@ const MESSAGE_DURATION = 4500;
 
 const messages = [
     'Envíos a todo Paraguay 🇵🇾',
-    'Envíos en el día para Asunción y Gran Asunción',
+    'Entregas en Gran Asunción en 1 a 2 días hábiles',
     '20% OFF en tu primera compra con el código: BIENVENIDO20',
     'Hasta 10 cuotas sin intereses con tarjetas Itaú!',
     'Descubrí la nueva colección Casa Brava'

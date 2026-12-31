@@ -1,61 +1,9 @@
-import { ArrowRight, ArrowUpRight, Phone, Mail } from 'lucide-react';
-import {
-    SiWhatsapp,
-    SiInstagram,
-    SiTiktok,
-    SiFacebook,
-} from '@icons-pack/react-simple-icons';
-
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { SiWhatsapp } from '@icons-pack/react-simple-icons';
+import { directContacts, phoneNumber, socialLinks, whatsappUrl } from '../../data/contact';
 import styles from './Contacto.module.css';
-import logo from '../../assets/casa-brava-complete.svg';
 
 function Contacto() {
-    const whatsappNumber = '595981234567';
-    const phoneNumber = '+595 981 234 567';
-    const email = 'demo@casabrava.com.py';
-
-    const whatsappMessage = encodeURIComponent(
-        '¡Hola! Me gustaría hacer una consulta sobre Casa Brava.'
-    );
-
-    const directContacts = [
-        {
-            title: 'Teléfono',
-            description: 'Comunicate directamente con nuestro equipo.',
-            detail: phoneNumber,
-            href: `tel:${phoneNumber.replace(/\s/g, '')}`,
-            icon: Phone,
-        },
-        {
-            title: 'Correo electrónico',
-            description: 'Para consultas, sugerencias o información adicional.',
-            detail: email,
-            href: `mailto:${email}`,
-            icon: Mail,
-        },
-    ];
-
-    const socialLinks = [
-        {
-            title: 'Instagram',
-            detail: '@casabrava.py',
-            href: 'https://www.instagram.com/casabrava.py/',
-            icon: SiInstagram,
-        },
-        {
-            title: 'TikTok',
-            detail: '@casabrava.py',
-            href: 'https://www.tiktok.com/@casabrava.py',
-            icon: SiTiktok,
-        },
-        {
-            title: 'Facebook',
-            detail: 'Casa Brava',
-            href: 'https://www.facebook.com/casabrava.py',
-            icon: SiFacebook,
-        },
-    ];
-
     return (
         <main className={styles.page}>
             <div className={styles.container}>
@@ -80,7 +28,7 @@ function Contacto() {
                     <div className={styles.contactLayout}>
                         <a
                             className={styles.whatsapp}
-                            href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+                            href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                         >

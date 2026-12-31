@@ -4,6 +4,7 @@ import { Check, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 
 import PromotionalCarousel from '../../components/PromotionalCarousel/PromotionalCarousel';
 import ProductCard from '../../components/ProductCard/ProductCard';
+import useCardEntrance from '../../hooks/useCardEntrance';
 import products from '../../data/products';
 import { recommendProducts, searchCatalog } from '../../data/catalogSearch';
 import styles from './Tienda.module.css';
@@ -126,6 +127,8 @@ function useCatalogBar() {
 function Tienda() {
     const { spacerRef, barRef, showResults } = useCatalogBar();
     const [searchParams, setSearchParams] = useSearchParams();
+    const resultsGrid = useCardEntrance(searchParams.toString());
+    const suggestedGrid = useCardEntrance(searchParams.toString());
     const [openMenu, setOpenMenu] = useState(null);
 
     const filterRef = useRef(null);
@@ -360,7 +363,11 @@ function Tienda() {
                 </header>
             </section>
 
-            <PromotionalCarousel />
+            <PromotionalCarousel onCategory={(category) => updateParams({
+                category,
+                q: null,
+                ...Object.fromEntries(filterKeys.map((key) => [key, null])),
+            })} />
 
             <section className={styles.container} id="catalogo" aria-label="Catálogo de productos">
                 <div ref={spacerRef} aria-hidden="true" />
@@ -605,7 +612,7 @@ function Tienda() {
                 )}
 
                 {filteredProducts.length > 0 ? (
-                    <div className={styles.productGrid} role="region" aria-label="Resultados de búsqueda">
+                    <div ref={resultsGrid} className={styles.productGrid} role="region" aria-label="Resultados de búsqueda">
                         {filteredProducts.map((product) => (
                             <ProductCard key={product.id} product={product} showColors searchColor={color} />
                         ))}
@@ -621,7 +628,7 @@ function Tienda() {
                 {recommendations.length > 0 && (
                     <section className={styles.recommendations} aria-labelledby="also-like">
                         <h2 id="also-like">También te podría interesar</h2>
-                        <div className={styles.productGrid}>
+                        <div ref={suggestedGrid} className={styles.productGrid}>
                             {recommendations.map((product) => (
                                 <ProductCard key={product.id} product={product} showColors searchColor={color} />
                             ))}

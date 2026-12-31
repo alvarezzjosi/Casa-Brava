@@ -1,3 +1,4 @@
+import { email, phoneNumber } from '../../data/contact';
 import { ArrowUpRight } from 'lucide-react';
 import styles from './PoliticasDeCompra.module.css';
 
@@ -11,9 +12,6 @@ const sections = [
 ];
 
 function PoliticasDeCompra() {
-    const email = 'demo@casabrava.com.py';
-    const phoneNumber = '+595 981 234 567';
-
     // Ajustá esta ruta si tu página de contacto usa otra URL.
     const contactPath = '/contacto';
 

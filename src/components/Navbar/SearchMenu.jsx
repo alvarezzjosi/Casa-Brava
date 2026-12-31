@@ -1,3 +1,4 @@
+import useCardEntrance from '../../hooks/useCardEntrance';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router';
@@ -57,35 +58,9 @@ function scrollToResults(event) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-// Animamos una sola vez cada tarjeta al entrar en el área visible.
-function useCardEntrance(items, color) {
-  const grid = useRef(null);
-  useLayoutEffect(() => {
-    if (!grid.current || !window.IntersectionObserver ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      let order = 0;
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        target.style.setProperty('--delay', Math.min(order++, 5) * 40 + 'ms');
-        target.dataset.reveal = 'visible';
-      }
-    });
-    for (const card of grid.current.children) {
-      if (card.dataset.reveal === 'visible') continue;
-      card.dataset.reveal = 'pending';
-      observer.observe(card);
-    }
-    return () => observer.disconnect();
-  }, [items, color]);
-  return grid;
-}
-
 function Shelf({ title, items, to, more, search = '', color }) {
   const { isFavorite, toggleFavorite } = useFavorites();
-  const grid = useCardEntrance(items, color);
+  const grid = useCardEntrance(search);
   if (!items.length) return null;
 
   return (

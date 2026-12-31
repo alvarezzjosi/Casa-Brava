@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import {
     ArrowLeft,
@@ -11,11 +11,12 @@ import {
     X,
 } from 'lucide-react';
 import { SiWhatsapp } from '@icons-pack/react-simple-icons';
-import OrderPreview from '../../components/OrderPreview/OrderPreview';
 
 import { useCart } from '../../context/CartContext';
 
 import styles from './Carrito.module.css';
+
+const OrderPreview = lazy(() => import('../../components/OrderPreview/OrderPreview'));
 
 const PROMO_CODE = 'BIENVENIDO20';
 const PROMO_PERCENT = 20;
@@ -208,7 +209,12 @@ function Carrito() {
                                     </span>
 
                                     <Link
-                                        to={`/producto/${item.id}`}
+                                        to={{
+                                            pathname: `/producto/${item.id}`,
+                                            search: item.selectedColor?.name
+                                                ? '?' + new URLSearchParams({ variante: item.selectedColor.name })
+                                                : '',
+                                        }}
                                         className={styles.productName}
                                     >
                                         {item.name}
@@ -455,16 +461,18 @@ function Carrito() {
             </div>
 
             {showOrderPreview && (
-                <OrderPreview
-                    cart={cart}
-                    subtotal={subtotal}
-                    totalItems={totalItems}
-                    promoCode={appliedPromo}
-                    discountPercent={discountPercent}
-                    discount={discount}
-                    total={total}
-                    onClose={() => setShowOrderPreview(false)}
-                />
+                <Suspense fallback={<p role="status">Preparando el resumen…</p>}>
+                    <OrderPreview
+                        cart={cart}
+                        subtotal={subtotal}
+                        totalItems={totalItems}
+                        promoCode={appliedPromo}
+                        discountPercent={discountPercent}
+                        discount={discount}
+                        total={total}
+                        onClose={() => setShowOrderPreview(false)}
+                    />
+                </Suspense>
             )}
         </main>
     );

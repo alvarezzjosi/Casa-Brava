@@ -4,6 +4,7 @@ import {
 } from '@react-pdf/renderer';
 import { X, Download } from 'lucide-react';
 import { SiWhatsapp } from '@icons-pack/react-simple-icons';
+import { getWhatsappUrl } from '../../data/contact';
 import OrderPDF from './OrderPDF';
 import styles from './OrderPreview.module.css';
 
@@ -51,7 +52,7 @@ function OrderPreview({
         '¡Gracias!',
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/595974443650?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = getWhatsappUrl(message);
 
     return (
         <div className={styles.overlay} onClick={onClose}>

@@ -5,7 +5,6 @@ import { useState, useEffect, useRef } from 'react';
 
 import { useFavorites } from '../../context/FavoritesContext';
 import styles from './Favoritos.module.css';
-import Footer from '../../components/Footer/Footer';
 import ProductCard from '../../components/ProductCard/ProductCard';
 
 const sortOptions = [
@@ -100,7 +99,7 @@ function Favoritos() {
                     {favorites.length > 0 && (
                         <div className={styles.toolbar}>
                             <span className={styles.results}>
-                                {favorites.length} productos guardados
+                                {favorites.length} {favorites.length === 1 ? 'producto guardado' : 'productos guardados'}
                             </span>
 
                             <div className={styles.sortContainer}>

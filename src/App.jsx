@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router';
+import { Navigate, Routes, Route, useLocation } from 'react-router';
 
 import Navbar from './components/Navbar/Navbar';
 import Inicio from './pages/Inicio/Inicio';
@@ -39,6 +39,7 @@ function App() {
             <Route path="/contacto" element={<Contacto />}/>
             <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />}/>
             <Route path="/politicas" element={<PoliticasDeCompra />}/>
+            <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
         <Footer />

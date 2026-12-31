@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
-import { FavoritesProvider } from "./context/FavoritesContext";
-import { CartProvider } from './context/CartContext';
+import { FavoritesProvider } from "./context/FavoritesProvider";
+import { CartProvider } from './context/CartProvider';
 
 import './index.css';
 import App from './App.jsx';
