@@ -591,36 +591,25 @@
 }
 
 
-/* Vista de catálogo */
 
-.catalogPreview {
-    position: relative;
-}
-
-.catalogPreview > .cardLink {
-    height: auto;
-}
-
-.catalogPreview > .cardLink::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-}
+/* Ajustes visuales del catálogo */
 
 .catalogPreview .colorInfo {
-    padding-top: 8px;
+    padding-top: 15px;
     min-width: 0;
 }
 
 .catalogPreview .category {
-    margin: 0 0 4px;
+    margin-bottom: 6px;
 }
+
+/* Nombre y colores */
 
 .productTitleRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
     width: 100%;
     min-width: 0;
 }
@@ -630,14 +619,14 @@
     min-width: 0;
 }
 
-/* Colores */
+/* Indicadores de color */
 
 .swatches {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     flex-shrink: 0;
-    gap: 1px;
+    gap: 2px;
     margin: 0;
 }
 
@@ -645,9 +634,9 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 27px;
-    height: 28px;
-    min-width: 27px;
+    width: 25px;
+    height: 24px;
+    min-width: 25px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -668,12 +657,12 @@
     position: absolute;
     bottom: 1px;
     left: 50%;
-    width: 14px;
-    height: 1px;
-    border-radius: 1px;
+    width: 10px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--color-black);
     opacity: 0;
-    transform: translateX(-50%) scaleX(0);
+    transform: translateX(-50%) scaleX(0.45);
     transform-origin: center;
     transition:
         transform 220ms ease,
@@ -692,23 +681,20 @@
     }
 }
 
-/* Responsive */
-
 @media (max-width: 768px) {
     .catalogPreview .colorInfo {
-        padding-top: 5px;
+        padding-top: 12px;
     }
 
     .swatches .swatch {
-        width: 26px;
-        height: 28px;
-        min-width: 26px;
+        width: 24px;
+        min-width: 24px;
     }
 }
 
 @media (max-width: 384px) {
     .productTitleRow {
-        gap: 3px;
+        gap: 7px;
     }
 
     .swatches {
@@ -716,12 +702,8 @@
     }
 
     .swatches .swatch {
-        width: 24px;
-        min-width: 24px;
-    }
-
-    .catalogPreview .category {
-        letter-spacing: 0.4px;
+        width: 23px;
+        min-width: 23px;
     }
 }
 

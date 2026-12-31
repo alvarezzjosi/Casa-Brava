@@ -459,7 +459,7 @@ body:has(.searchDialog[open]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px var(--gutter) 12px;
+  padding: 16px 20px 12px;
 }
 
 .shelfHeading h2 {
@@ -505,8 +505,8 @@ body:has(.searchDialog[open]) {
 
 .caption {
   display: grid;
-  gap: 5px;
-  padding: 15px 0 0;
+  gap: 0px;
+  padding: 12px 14px 0;
   font-size: 14px;
   font-weight: 500;
 }
@@ -571,11 +571,7 @@ body:has(.searchDialog[open]) {
   .shelfHeading h2 { font-size: 16px; }
   .shelfHeading a { font-size: 12px; gap: 4px; }
   .searchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 2px; }
-  .caption {
-    padding: 10px 0 0;
-    font-size: 13px;
-    gap: 4px;
-  }
+  .caption { padding: 10px 12px 0; font-size: 13px; gap: 4px; }
   .caption span:last-child { font-size: 12px; }
   .save { top: 0; right: 0; }
   .shelf + .shelf { margin-top: 24px; }
@@ -653,17 +649,4 @@ body:has(.searchDialog[open]) {
 @keyframes cardIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.shelfHeading {
-  padding-inline: clamp(12px, 1.3vw, 26px);
-  min-height: 72px;
-  align-items: center;
-}
-
-@media (max-width: 700px) {
-  .shelfHeading {
-    padding-inline: 12px;
-    min-height: 56px;
-  }
 }
