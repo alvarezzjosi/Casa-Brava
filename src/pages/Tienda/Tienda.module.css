@@ -125,6 +125,7 @@
 .search {
     gap: 10px;
     width: 100%;
+    border-radius: 24px;
     max-width: 350px;
     padding: 0 12px;
     color: var(--color-olive, #777B63);
@@ -192,6 +193,7 @@
     justify-content: space-between;
     gap: 12px;
     width: 100%;
+    border-radius: 24px;
     padding: 9px 12px;
     text-align: left;
     cursor: pointer;

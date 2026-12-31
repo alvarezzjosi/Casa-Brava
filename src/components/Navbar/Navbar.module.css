@@ -505,7 +505,6 @@ body:has(.searchDialog[open]) {
 
 .caption {
   display: grid;
-  gap: 0px;
   padding: 12px 14px 0;
   font-size: 14px;
   font-weight: 500;

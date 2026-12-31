@@ -53,11 +53,6 @@ export function CatalogPreview({ product, search, variant, searchColor, captionC
 
 
             <div className={`${captionClassName || styles.productInfo} ${styles.colorInfo}`}>
-                {!inSearch && (
-                    <span className={styles.category}>
-                        {product.category}
-                    </span>
-                )}
 
                 <div className={styles.productTitleRow}>
                     <span
