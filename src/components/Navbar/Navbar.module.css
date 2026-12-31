@@ -506,7 +506,7 @@ body:has(.searchDialog[open]) {
 .caption {
   display: grid;
   gap: 5px;
-  padding: 15px clamp(12px, 1.3vw, 26px) 0;
+  padding: 15px 0 0;
   font-size: 14px;
   font-weight: 500;
 }
@@ -571,7 +571,11 @@ body:has(.searchDialog[open]) {
   .shelfHeading h2 { font-size: 16px; }
   .shelfHeading a { font-size: 12px; gap: 4px; }
   .searchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 2px; }
-  .caption { padding: 10px 12px 0; font-size: 13px; gap: 4px; }
+  .caption {
+    padding: 10px 0 0;
+    font-size: 13px;
+    gap: 4px;
+  }
   .caption span:last-child { font-size: 12px; }
   .save { top: 0; right: 0; }
   .shelf + .shelf { margin-top: 24px; }

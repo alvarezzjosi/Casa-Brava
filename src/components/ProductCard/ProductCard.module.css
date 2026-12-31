@@ -590,7 +590,9 @@
     }
 }
 
-/* Muestras de color en la tienda y el menÃº de bÃºsqueda */
+
+/* Vista de catálogo */
+
 .catalogPreview {
     position: relative;
 }
@@ -599,7 +601,6 @@
     height: auto;
 }
 
-/* El enlace cubre tambiÃ©n la informaciÃ³n, sin anidar botones en el enlace. */
 .catalogPreview > .cardLink::after {
     content: '';
     position: absolute;
@@ -611,109 +612,121 @@
     min-width: 0;
 }
 
-.colorRow {
+.catalogPreview .category {
+    margin: 0 0 4px;
+}
+
+.productTitleRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
-    gap: 0 6px;
-    margin-bottom: 3px;
+    min-width: 0;
 }
 
-.colorRow .category {
-    margin: 0;
+.catalogProductName {
+    flex: 1;
+    min-width: 0;
 }
+
+/* Colores */
 
 .swatches {
     display: flex;
-    flex-wrap: wrap;
-    margin-left: -4px;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    gap: 1px;
+    margin: 0;
 }
 
 .swatches .swatch {
     position: relative;
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 30px;
-    min-width: 28px;
-    min-height: 30px;
+    width: 27px;
+    height: 28px;
+    min-width: 27px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
     background: transparent;
     cursor: pointer;
 }
 
-.swatch::before,
-.swatch::after {
-    content: '';
-    grid-area: 1 / 1;
-    box-sizing: border-box;
-    border-radius: 50%;
-}
-
 .swatch::before {
+    content: '';
     width: 14px;
     height: 14px;
+    border-radius: 50%;
     background: var(--tone);
     box-shadow: inset 0 0 0 1px rgba(36, 35, 33, 0.15);
 }
 
 .swatch::after {
-    width: 20px;
-    height: 20px;
-    border: 1px solid transparent;
-    transition: border-color 160ms ease;
+    content: '';
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    width: 14px;
+    height: 1px;
+    border-radius: 1px;
+    background: var(--color-black);
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition:
+        transform 220ms ease,
+        opacity 180ms ease;
 }
 
 .swatch[aria-pressed="true"]::after {
-    border-color: var(--color-black);
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .swatch[aria-pressed="false"]:hover::after {
-        border-color: #aaa597;
+        opacity: 0.45;
+        transform: translateX(-50%) scaleX(1);
     }
 }
+
+/* Responsive */
 
 @media (max-width: 768px) {
     .catalogPreview .colorInfo {
         padding-top: 5px;
     }
 
-    .colorRow {
-        margin-bottom: 2px;
-    }
-
-    .swatches {
-        margin-left: -6px;
-    }
-
     .swatches .swatch {
-        width: 32px;
-        height: 34px;
+        width: 26px;
+        height: 28px;
+        min-width: 26px;
     }
 }
 
 @media (max-width: 384px) {
-    /* Mantener las tres muestras y la categorÃ­a en la misma lÃ­nea. */
-    .productInfo .colorRow {
-        column-gap: 4px;
+    .productTitleRow {
+        gap: 3px;
     }
 
-    .colorRow .category {
+    .swatches {
+        gap: 0;
+    }
+
+    .swatches .swatch {
+        width: 24px;
+        min-width: 24px;
+    }
+
+    .catalogPreview .category {
         letter-spacing: 0.4px;
     }
+}
 
-    .productInfo .swatches {
-        --target: clamp(24px, 12.5vw - 16px, 32px);
-        margin-left: calc(10px - var(--target) / 2);
-    }
-
-    .productInfo .swatch {
-        width: var(--target);
-        min-width: 24px;
+@media (prefers-reduced-motion: reduce) {
+    .swatch::after {
+        transition: none;
     }
 }

@@ -51,10 +51,28 @@ export function CatalogPreview({ product, search, variant, searchColor, captionC
                 </div>
             </Link>
 
+
             <div className={`${captionClassName || styles.productInfo} ${styles.colorInfo}`}>
-                <div className={styles.colorRow}>
+                {!inSearch && (
+                    <span className={styles.category}>
+                        {product.category}
+                    </span>
+                )}
+
+                <div className={styles.productTitleRow}>
+                    <span
+                        className={`${styles.catalogProductName} ${inSearch ? '' : styles.productName
+                            }`}
+                    >
+                        {product.name}
+                    </span>
+
                     {colors.length > 0 && (
-                        <div className={styles.swatches} role="group" aria-label={`Colores de ${product.name}`}>
+                        <div
+                            className={styles.swatches}
+                            role="group"
+                            aria-label={`Colores de ${product.name}`}
+                        >
                             {colors.map((color) => (
                                 <button
                                     type="button"
@@ -63,17 +81,19 @@ export function CatalogPreview({ product, search, variant, searchColor, captionC
                                     style={{ '--tone': color.hex }}
                                     title={color.name}
                                     aria-label={color.name}
-                                    aria-pressed={current.name === color.name}
+                                    aria-pressed={current?.name === color.name}
                                     onClick={() => setChoice(color)}
                                 />
                             ))}
                         </div>
                     )}
-                    {!inSearch && <span className={styles.category}>{product.category}</span>}
                 </div>
-                <span className={inSearch ? undefined : styles.productName}>{product.name}</span>
-                <span className={inSearch ? undefined : styles.price}>{product.price}</span>
+
+                <span className={inSearch ? undefined : styles.price}>
+                    {product.price}
+                </span>
             </div>
+
         </div>
     );
 }
